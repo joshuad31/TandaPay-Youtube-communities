@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Artifact acceptance record; not a cryptographic consent oracle",
+  "type": "object",
+  "required": [
+    "status",
+    "artifactHashes",
+    "process",
+    "approvedBy",
+    "record"
+  ],
+  "properties": {
+    "status": {
+      "const": "accepted"
+    },
+    "artifactHashes": {
+      "type": "object",
+      "required": [
+        "charter",
+        "pledge"
+      ],
+      "properties": {
+        "charter": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "pledge": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "process": {
+      "type": "string",
+      "minLength": 1
+    },
+    "approvedBy": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "record": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "communityName": null,
+  "chain": null,
+  "chainId": null,
+  "rpcUrl": null,
+  "explorerUrl": null,
+  "tokenAddress": null,
+  "tokenDecimals": 6,
+  "tokenSymbol": null,
+  "timeZone": null,
+  "communityId": null,
+  "charterHash": null,
+  "initialCR": null,
+  "secretary": null,
+  "advocate": null,
+  "successorMemberIds": [],
+  "initialMembers": [],
+  "initialSubgroups": [],
+  "confirmations": null,
+  "evidenceAdapter": null,
+  "evidenceUrl": null
+}

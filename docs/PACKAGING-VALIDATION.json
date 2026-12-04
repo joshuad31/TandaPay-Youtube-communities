@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-04",
+  "platform": "Windows",
+  "tools": {
+    "python": "3.13.7",
+    "node": "24.9.0",
+    "npm": "11.6.0",
+    "abiCompiler": "solc 0.8.24"
+  },
+  "results": [
+    {
+      "check": "Charter helper unittest suite",
+      "status": "PASS",
+      "tests": 47
+    },
+    {
+      "check": "Pinned runtime TypeScript suite",
+      "status": "PASS",
+      "tests": 62
+    },
+    {
+      "check": "Current-profile subset (included in 62)",
+      "status": "PASS",
+      "tests": 41
+    },
+    {
+      "check": "Runtime TypeScript typecheck",
+      "status": "PASS"
+    },
+    {
+      "check": "Static web build",
+      "status": "PASS",
+      "notes": "Existing chunk-size advisory; not a failed build"
+    },
+    {
+      "check": "Simulator build",
+      "status": "PASS"
+    },
+    {
+      "check": "Solidity ABI source compilation",
+      "status": "PASS",
+      "notes": "Exact solc 0.8.24 ABI output used for web ABI parity; 189 ABI entries. Not a Foundry execution suite."
+    },
+    {
+      "check": "Root doctor and source integrity",
+      "status": "PASS",
+      "files": 101
+    },
+    {
+      "check": "Portable root documentation file links",
+      "status": "PASS"
+    },
+    {
+      "check": "Native Foundry test suite",
+      "status": "NOT_RUN",
+      "notes": "Forge/Anvil not installed in this environment"
+    },
+    {
+      "check": "Local/testnet/mainnet transactions or funding",
+      "status": "NOT_RUN"
+    },
+    {
+      "check": "NotebookLM account/content access",
+      "status": "NOT_VERIFIED",
+      "notes": "Owner supplied exact notebook address and reports sources already loaded"
+    },
+    {
+      "check": "GitHub remote publication or Actions execution",
+      "status": "NOT_PERFORMED"
+    }
+  ]
+}

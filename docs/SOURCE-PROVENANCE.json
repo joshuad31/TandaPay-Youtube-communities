@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-04",
+  "source": "TandaPay charter research",
+  "handoff": {
+    "originalSha256": "ee9a8190386a33173cf2c3b9e6747b5a367101fe1d41a1e87a66c12aadd4b728",
+    "repositorySha256": "6a0430ac67d65ed897ede41258bff0f993879ac909e5a29af9e8d23e50df04fb",
+    "corePreserved": true,
+    "pledgePreserved": true
+  },
+  "transformations": [
+    "Omitted private editorial/source-history appendices K/L",
+    "Preserved canonical core and separate pledge text",
+    "Portable decision/source pointers",
+    "Historical predecessor explicitly non-deployment source",
+    "Added exact NotebookLM URL only in external operating records"
+  ]
+}

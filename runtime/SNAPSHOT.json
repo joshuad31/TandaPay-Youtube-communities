@@ -1,0 +1,413 @@
+{
+  "date": "2026-12-04",
+  "source": "TandaPay Deploy source export, December 4 2026",
+  "license": "GPL-3.0",
+  "gitCommit": null,
+  "note": "No upstream Git commit available. File digests identify source snapshot. No private deployment records, environment files or current local runtime configuration copied.",
+  "files": [
+    {
+      "path": "runtime/contracts/CALENDAR.md",
+      "sha256": "c775e689577ce009d6f5acfee16b9cbe5a80f45646e320e3ff7e5636b854fee2"
+    },
+    {
+      "path": "runtime/contracts/DEPLOYMENT.md",
+      "sha256": "c8653ca7ae341f6e2ebe16df9a153b2e81e526b8c875044bf18969b9622cf5b2"
+    },
+    {
+      "path": "runtime/contracts/lib/SafeERC20.sol",
+      "sha256": "93054451062f798169b710e741a1e3a381cd4853679d665764909da8ac68e99f"
+    },
+    {
+      "path": "runtime/contracts/script/Deploy.s.sol",
+      "sha256": "8d799605e422643e43f48023947e533898b46c11a584680188b3c5de5c8a7109"
+    },
+    {
+      "path": "runtime/contracts/TandaPay.sol",
+      "sha256": "ecf79f9ae6a34a6075c08171393517d1d4b9a8243feb2dff01181d0d59df32e1"
+    },
+    {
+      "path": "runtime/contracts/test/TestToken.sol",
+      "sha256": "3363834dfb6e75e3cccdaebf2946b13cb3d4089be6a4b9755d6598df9a32fc88"
+    },
+    {
+      "path": "runtime/src/index.ts",
+      "sha256": "aaacb4a101f48045cd40e4a9cd3dfeb50b5ba6df805d54dbc3a2c4fb9d9adf9d"
+    },
+    {
+      "path": "runtime/src/kernel.ts",
+      "sha256": "2835b2ffb9601988022648ea7c68a27f166f47b1d46a314ce4dd7c5686bbf576"
+    },
+    {
+      "path": "runtime/src/ledger.ts",
+      "sha256": "33b4a26ad90d7ee40f6557dba417df973ea39eec4eec04783bddedbe98639f95"
+    },
+    {
+      "path": "runtime/src/types.ts",
+      "sha256": "71ce1b9c902f4661003e09d1f9eb9f09390696235b3d6454f8af4080d27b5e06"
+    },
+    {
+      "path": "runtime/test/contract/BaseTest.sol",
+      "sha256": "fb1dd9aa5ee5448baeb3f7d867786458b957120e980c23b0541581118a63c2f8"
+    },
+    {
+      "path": "runtime/test/contract/Calendar.t.sol",
+      "sha256": "9a82e2cd65d2598b2dfd86d3dfcc659d79056b971d04af2602bcb0c2d6d55f91"
+    },
+    {
+      "path": "runtime/test/contract/Gas.t.sol",
+      "sha256": "be8652e8430a7e5a2d1b61b9dc31dfea732f6c21e76f033ebf5817688fb7432e"
+    },
+    {
+      "path": "runtime/test/contract/IndependentAudit.t.sol",
+      "sha256": "eaf29090839e19695c2b1b9bcabf7b9b66d7de128d29f70023c3ac6754a319f3"
+    },
+    {
+      "path": "runtime/test/contract/Invariants.t.sol",
+      "sha256": "a836f6cbed704f8a9dbdb65d355bca17751f6febfc5bd724fd7b7ab0822fa2f9"
+    },
+    {
+      "path": "runtime/test/contract/Roles.t.sol",
+      "sha256": "6323229092f443554e84a2534a6d9b2d94f8401c97360cd135b895aa70b75f7c"
+    },
+    {
+      "path": "runtime/test/contract/Settlement.t.sol",
+      "sha256": "d607a8749e25f797fa00bfb33ef4e4fca0289c6f1e842bfa6e5df1eeb9aa03f6"
+    },
+    {
+      "path": "runtime/test/contract/TandaPay.t.sol",
+      "sha256": "c35bd9045e903f782cd22eef27d09a2614f33213f0d73b8c6b0f229ad019c5f5"
+    },
+    {
+      "path": "runtime/test/kernel.test.ts",
+      "sha256": "48e160e1024dc417c129a40157b8b5ed681742ef6385a198f90f14f6e7a7e415"
+    },
+    {
+      "path": "runtime/test/p03/calendar.test.ts",
+      "sha256": "cd331d760da9381cc37c66520c6ecfc3c10676e8fcc3f6c72408c162e4a5dbc0"
+    },
+    {
+      "path": "runtime/test/p03/deploy.test.ts",
+      "sha256": "8a101d39852fb1dcee9a30b0ab934a02d466ae68f4c3359fa39087ca3b8c3ca3"
+    },
+    {
+      "path": "runtime/test/p03/engine.test.ts",
+      "sha256": "43357c8f464f52f9b674f27a4b907fd34827598b81b9b514a5de3e3e525b99e7"
+    },
+    {
+      "path": "runtime/test/p03/wallets.test.ts",
+      "sha256": "cf1c6870f431279e926d81770d347bac6ec3bfed117b389e6d23bf45f1d76bf7"
+    },
+    {
+      "path": "runtime/test/p03/web.test.ts",
+      "sha256": "55b25ea745ad615fdf71f2b7c2bfe03760de2df974c9010eb60bf66c98ba473a"
+    },
+    {
+      "path": "runtime/tools/calendar.ts",
+      "sha256": "d6bb8a828d111200579eeb8be78c5127ff7a72697584aac80f0345774d2dc2a2"
+    },
+    {
+      "path": "runtime/tools/deploy.ts",
+      "sha256": "3ca6eceb91071a018d3342109515c8eafcdb9e55ed861f7d770f9aef1a627e46"
+    },
+    {
+      "path": "runtime/tools/schema.ts",
+      "sha256": "832208874d2a84db558e0d5f139bcf7f4b56e71b41415f4e4c98dd6b5885acda"
+    },
+    {
+      "path": "runtime/tools/testnet-roster.ts",
+      "sha256": "a46e953be5c66488665765d23465f6ee675ef851caac0289442636470028cca2"
+    },
+    {
+      "path": "runtime/tools/verify-deployment.ts",
+      "sha256": "162fbd7395729d5706c34cefe81d997da422b62d2078b96be784e3c0cebe172c"
+    },
+    {
+      "path": "runtime/web/config.example.json",
+      "sha256": "825227abb22b67d98d6372e5ca97fc9d1839f0e5286275db4a4a90b7a2c5d07b"
+    },
+    {
+      "path": "runtime/web/index.html",
+      "sha256": "56164da1cfb1296dc6ce0c9b65a2c38c4cac642082e2c280d0ab6a91a81fee89"
+    },
+    {
+      "path": "runtime/web/README.md",
+      "sha256": "9cf848b5ebe172755eacd35674ced25e0ca5af64c1c2e41e77c737b8a30524ae"
+    },
+    {
+      "path": "runtime/web/src/abi.ts",
+      "sha256": "f7788b365324b2f5cb922014e16e0821783b18b72fe8cf5bf3c0465e3898a3a8"
+    },
+    {
+      "path": "runtime/web/src/adapters/index.ts",
+      "sha256": "7a90e62a15e30baedf1fb1d725264173b9d3bc119fa92c514cdb771ad6dee4d4"
+    },
+    {
+      "path": "runtime/web/src/adapters/mock.ts",
+      "sha256": "efc7afb89ada021ba4a631dfd5bb858e4bf8ec9a736661b51b06d984c0f2e708"
+    },
+    {
+      "path": "runtime/web/src/adapters/viem.ts",
+      "sha256": "a0d6f1fc3a19fb93acf591639c39d197a0fa0c51f305f64c0340bdb98d1ed209"
+    },
+    {
+      "path": "runtime/web/src/App.tsx",
+      "sha256": "00b75157d8fb2ffe681cc337bf2bd56a8c03f3dbd10cb7850e293ee6fd37d1b6"
+    },
+    {
+      "path": "runtime/web/src/components/common.tsx",
+      "sha256": "936d6b5ca8864e32192f6ab6f8c5b6d988dd08b454f85a87f7a33aa83d87ac9f"
+    },
+    {
+      "path": "runtime/web/src/components/Layout.tsx",
+      "sha256": "ed1c43681a08ad600dfa9cad711f2932ce3903a44cd187014949f9dac9a6d111"
+    },
+    {
+      "path": "runtime/web/src/components/TransactionDialog.tsx",
+      "sha256": "75ce29b6e7a979277a2c6ccb8ad8f0f85ad97b77254dad78f005e9d42c32d231"
+    },
+    {
+      "path": "runtime/web/src/config.ts",
+      "sha256": "bc5a4a46011f9c46fe39856cabea169f55bba8db94c9fba5283422f9a3c46cf7"
+    },
+    {
+      "path": "runtime/web/src/data/mock.ts",
+      "sha256": "9eb177eddd8f087bb2f47cc1d12278c4f96778aa78ad9cc2b2508332f99e6eb6"
+    },
+    {
+      "path": "runtime/web/src/lib/evidence.ts",
+      "sha256": "69095d24a0a681fa477d33b6793b95914abeb0e07dd4702bdd1600b2f1909e19"
+    },
+    {
+      "path": "runtime/web/src/lib/format.ts",
+      "sha256": "8a81ff114d48720106adc02ed8647b98ec737197cefa5fd2533e02315fc14a87"
+    },
+    {
+      "path": "runtime/web/src/lib/history-cache.ts",
+      "sha256": "a587a02050f1e9ef2116a505e1adff8b8e6a704e411e3c161581c7c95ebe3a7d"
+    },
+    {
+      "path": "runtime/web/src/lib/plans.ts",
+      "sha256": "cb3869d6eb7c2b897058e418046ce0481a9b8b123310be163547de96ccf12474"
+    },
+    {
+      "path": "runtime/web/src/lib/wallets.ts",
+      "sha256": "99094384cb6d7b007705f541ecad3c0db949351c80122497a41457bd494815a2"
+    },
+    {
+      "path": "runtime/web/src/main.tsx",
+      "sha256": "b05492b9d892002a0cf5e6306085e57c2e01bdca35085bb0c8908f68bb7fc155"
+    },
+    {
+      "path": "runtime/web/src/pages/ClaimReview.tsx",
+      "sha256": "a0557cb1f64ab86cfe637ec61826d06fdac14d6c2f712093ac9f69a03f1bd922"
+    },
+    {
+      "path": "runtime/web/src/pages/Claims.tsx",
+      "sha256": "46ee98e49fce3c4415d68fec9071d21ad5bdfc221e4e3b6b3da9dc5f4c022f13"
+    },
+    {
+      "path": "runtime/web/src/pages/Dashboard.tsx",
+      "sha256": "ad9818f2bc1cd551d1aa65b2cc15212f33a00ca768a978d964b812a66b9377e0"
+    },
+    {
+      "path": "runtime/web/src/pages/Exits.tsx",
+      "sha256": "bfb0e8f8fa8599b57735b14f7a67f87c0438082068a26c8ef25f50cb6a485e5c"
+    },
+    {
+      "path": "runtime/web/src/pages/History.tsx",
+      "sha256": "d3daeddb32f011ffabca982f1e3a6fa8e088eebbd84c502593af619d35f2a23a"
+    },
+    {
+      "path": "runtime/web/src/pages/Premiums.tsx",
+      "sha256": "a2264f574a4b04348b51695caf1b55a65ab980407caa3b7d3768b5986181d026"
+    },
+    {
+      "path": "runtime/web/src/pages/Refunds.tsx",
+      "sha256": "97e59a8e9edaadba8fb38994cf01bf169103800252fc74658664bbeabc236da0"
+    },
+    {
+      "path": "runtime/web/src/pages/Roles.tsx",
+      "sha256": "742b7cf8f83f33f99637ab7e06629892379c352e93b45764341b0d2de8221c73"
+    },
+    {
+      "path": "runtime/web/src/pages/Savings.tsx",
+      "sha256": "fd835abd8ec5f0156e0cfb6711b0f0aa9d9b6c1504eb7cca0275ca8980b3fa08"
+    },
+    {
+      "path": "runtime/web/src/pages/Stage3.tsx",
+      "sha256": "cedd3383800bcfa61588844e2e3c6612960962d22e2e95896540b20a7a356ec2"
+    },
+    {
+      "path": "runtime/web/src/pages/Termination.tsx",
+      "sha256": "dbe6cf5944c63f73edc2a5ebc61553ec07d4d4f80cc7cef01d8d02c95ba62dfa"
+    },
+    {
+      "path": "runtime/web/src/pages/Time.tsx",
+      "sha256": "f9bc58841aeb2bb7381a04148bb6771b0856123a9c2f0e504bbedcac398f40b3"
+    },
+    {
+      "path": "runtime/web/src/store/AppContext.tsx",
+      "sha256": "3347417781f5d4032d2a45feaf8d04f341661e00cee98f6f1efb304fea542225"
+    },
+    {
+      "path": "runtime/web/src/styles.css",
+      "sha256": "2145dddcbae3fb34162a92b9a60f08bd9b55a08f90fb705d706ab1853f356d30"
+    },
+    {
+      "path": "runtime/web/src/types.ts",
+      "sha256": "901ac7191f35378a95849233968c9fa4411f301a841ae1edfa0cc1713448769a"
+    },
+    {
+      "path": "runtime/web/tsconfig.json",
+      "sha256": "5c278eaf21bbe0ce1dc6a1c869941fd67ad49bca2f05eed1c4f581f7d98155b2"
+    },
+    {
+      "path": "runtime/web/vite.config.ts",
+      "sha256": "7919cc04f54fdfca505cfcd7a9b6827b4547c070296dbb39e10f35cb5eb5387d"
+    },
+    {
+      "path": "runtime/simulator/index.html",
+      "sha256": "01437fd2011f65d376a8af06ae8638f6e9819c6bb478a05200661b7db0fbeb02"
+    },
+    {
+      "path": "runtime/simulator/README.md",
+      "sha256": "39d1c11e2a6dba1413cef87f8f60b690451c7b55739afca9b0e23702e5b6e6c5"
+    },
+    {
+      "path": "runtime/simulator/src/App.tsx",
+      "sha256": "5009477a406bee568dd7165a17702854e89ecb53e446045020d0d59062b8c202"
+    },
+    {
+      "path": "runtime/simulator/src/cli.ts",
+      "sha256": "f65b2141aac4d6b99f83fcf7f2343d9e6bf542e1625f4531d0d975886f26992b"
+    },
+    {
+      "path": "runtime/simulator/src/engine.ts",
+      "sha256": "12ca93c7da3ce6c28e3b2182e5349851edbb06d4502348f1b59cbfdead891525"
+    },
+    {
+      "path": "runtime/simulator/src/index.ts",
+      "sha256": "da8ffb160c83799c3eb750cc84650aca567c9293e06add7f2196ef610ce2a529"
+    },
+    {
+      "path": "runtime/simulator/src/main.tsx",
+      "sha256": "88cf8d18a5df23f222fb84c80f5b53e5858db634bd5c0400a932cf4226855a0a"
+    },
+    {
+      "path": "runtime/simulator/src/styles.css",
+      "sha256": "a3ec66e50e90d3f511a58884682f708a94dd5343602ee72760430708d819b9ab"
+    },
+    {
+      "path": "runtime/simulator/tsconfig.json",
+      "sha256": "27b26a49f0288e24e8f214746b0c6cc0cac4349b3c6457459775bcf194507550"
+    },
+    {
+      "path": "runtime/simulator/vite.config.ts",
+      "sha256": "8f36902561f5282552bedda24220fb5c836d9219851aa31ef276f660c26bf5ee"
+    },
+    {
+      "path": "runtime/docs/BUILD-INPUTS.md",
+      "sha256": "c1abfd080c2678f724021211a7b425062a1f5d57ef6f7990cc873448d9526f8c"
+    },
+    {
+      "path": "runtime/docs/CLAIM-PROCEDURE.md",
+      "sha256": "03e98d2f47329242e6c0d5dc5a5ff98f4aa02c3b054281fb18474c25b13b0180"
+    },
+    {
+      "path": "runtime/docs/community-config.schema.json",
+      "sha256": "cc0e6b1271eaa2f801bf67160a8d76e382b98fe63863f89e67b4c8a48342cd09"
+    },
+    {
+      "path": "runtime/docs/DEPLOYMENT-DECISIONS.md",
+      "sha256": "8c55f47575a3fefd903563b43691a871f2d0340db6fd3fda8a4a7f42f0781ebf"
+    },
+    {
+      "path": "runtime/docs/DEPLOYMENT.md",
+      "sha256": "5600d8431620f2283b142e24d1106dee91418603fe9085f3f2ecea940bd23c5f"
+    },
+    {
+      "path": "runtime/docs/EVIDENCE-STORAGE.md",
+      "sha256": "508a28cb554653991efdbd803a98bff1cb2981c654c72d7638d0667449953450"
+    },
+    {
+      "path": "runtime/docs/PLEDGE.md",
+      "sha256": "1348a1ed412d682d7fcba96b184d7ffddc7c6e6272462281f4ec9618b5d1bc37"
+    },
+    {
+      "path": "runtime/docs/TANDAPAY-COMPLETE-SPECIFICATION.md",
+      "sha256": "f14ffc26cc65688e1a733f097d3cc4f11d23c428befad31f76ec1edeeefe288c"
+    },
+    {
+      "path": "runtime/docs/TANDAPAY-DECISIONS-AND-COVERAGE.md",
+      "sha256": "48c261c6d32a8c1b31f31d01cd133d94bea699f27f1196ffcbcf502893df4253"
+    },
+    {
+      "path": "runtime/docs/TANDAPAY-SPECIFICATION-INSTRUCTIONS.md",
+      "sha256": "b1eba55fb6571e09fbd00108f1184307c0e25041b9674e76339dbe956516bd8c"
+    },
+    {
+      "path": "runtime/docs/TANDAPAY-TRANSACTION-MATRIX.md",
+      "sha256": "991bf52914b2ba9095f582412e52e5c244657676de4fbc4eca8ba34e197e3ff7"
+    },
+    {
+      "path": "runtime/docs/TANDAPAY-UI-TRANSACTION-FLOWS.md",
+      "sha256": "4b089ad3f3a9509aeefe56168e116e8d17ff937288370bcdfe15ff04ea9e7c83"
+    },
+    {
+      "path": "runtime/docs/TANDAPAY-WORKED-TRANSACTION-TRACES.md",
+      "sha256": "89dec66157f768f973ddc54390193688055a44b1d23252e669eed1b3a20c5d76"
+    },
+    {
+      "path": "runtime/docs/TP-P0.3-ARCHITECTURE.md",
+      "sha256": "64f1c35811cb446a740a54017207d797fc461c2034f64c677d5a9f273efd7c5d"
+    },
+    {
+      "path": "runtime/docs/Updates/Reply-to-StepFun-Build-Inputs.md",
+      "sha256": "fe04d99d9034691d71536cd3b7e26fbee74b7de5ac5a8858f68d3076029817a4"
+    },
+    {
+      "path": "runtime/docs/Updates/STEPFUN-COMPLETION-BRIEF.md",
+      "sha256": "90cdce0aa264ffb0de360a2e20f6911da4062c24b4e2e8ec0a0c46cc192c3adf"
+    },
+    {
+      "path": "runtime/docs/Updates/TandaPay-Architecture-Answers-StepFun.md",
+      "sha256": "af7bb7664e42eff05ff61cef31f841a5798abade7a604be5f6978a6934298bcb"
+    },
+    {
+      "path": "runtime/docs/Updates/TandaPay-Decision-Log.md",
+      "sha256": "088d8ba718b1991d9d772ab5e6f82a8129f91960a6da6b4d2977e4c4119d0cc6"
+    },
+    {
+      "path": "runtime/docs/Updates/TandaPay-Governing-Principles.md",
+      "sha256": "591cb84c3946917822d9c30255e4b24d38b48bb2d41f665061d17711c8efa6e7"
+    },
+    {
+      "path": "runtime/docs/Updates/TandaPay-Spec-Corrections-for-StepFun.md",
+      "sha256": "61e5fe12ee2c1d2507a923acd7eaeb5f75732d52c2390b9dd5b90923f34b2234"
+    },
+    {
+      "path": "runtime/docs/YOUTUBE-CHARTER-TEMPLATE.md",
+      "sha256": "829f52d38b38a07114aeb892e90b90df0fcad7ee076a4cc2666832e50902fab8"
+    },
+    {
+      "path": "runtime/package.json",
+      "sha256": "d287379f79a6c88f80fd4205132db40b285b702b378c5c848a6e92b9e681880b"
+    },
+    {
+      "path": "runtime/package-lock.json",
+      "sha256": "3da8b228da30235c0785bafb4b19103cd30f165a8de87ffe91f3dfce916992e9"
+    },
+    {
+      "path": "runtime/tsconfig.json",
+      "sha256": "b8408da52b37c946c2415eb94b9400b5dbda7d8044c8b827ea0f8770438b4da2"
+    },
+    {
+      "path": "runtime/foundry.toml",
+      "sha256": "75c1b9aa5aaa3c0f4eedb49692c350584b5e0f052ab9c3425fd19991175867e9"
+    },
+    {
+      "path": "runtime/LICENSE",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    }
+  ]
+}

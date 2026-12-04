@@ -1,0 +1,16 @@
+{
+  "formatVersion": 1,
+  "claimId": "example-c8",
+  "category": "C8",
+  "incidentDate": "2026-12-04",
+  "publicSummary": "HYPOTHETICAL: a creator reports a possible restriction; no wrongfulness conclusion.",
+  "sharingAuthorization": "HYPOTHETICAL demonstration data only. Replace with actual authorized packet record.",
+  "facts": [
+    {
+      "id": "F1",
+      "text": "HYPOTHETICAL: the creator reports a search observation.",
+      "sourceRef": "synthetic example narrative",
+      "status": "alleged"
+    }
+  ]
+}

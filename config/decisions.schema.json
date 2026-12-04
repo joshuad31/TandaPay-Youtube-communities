@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Decision record shape; CLI also enforces the actual field inventory",
+  "type": "object",
+  "required": [
+    "formatVersion",
+    "configuration",
+    "decisions",
+    "adoption_process"
+  ],
+  "properties": {
+    "formatVersion": {
+      "const": 1
+    },
+    "configuration": {
+      "type": "object"
+    },
+    "decisions": {
+      "type": "object"
+    },
+    "adoption_process": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}
