@@ -1,9 +1,10 @@
 # TandaPay YouTube Creator Community Charter — Clean Community Handoff
 
-**Prepared:** December 4, 2026. **Version:** packaging revision 3.1 — community-agent guide added.  
+**Prepared:** December 4, 2026. **Version:** authoring revision 4 — structured community rule slots.
+
 **Basis:** recovered charter research and the pinned protocol profile documented in [SOURCES.md](docs/SOURCES.md).
 
-This is one combined document: a proposed charter core, operating-record templates, and an editorial appendix explaining the evaluation and remaining choices. It has not been adopted, legally reviewed, or checked against a deployed contract. This repository edition omits private editorial/source-history appendices; the charter core and pledge text are preserved. The presence of drafted text does not establish owner approval of a new community rule.
+This document contains a proposed charter core, separate pledge and operating records, and a community-agent facilitation guide. It has not been adopted, legally reviewed, or checked against a deployed contract. This repository edition omits private editorial/source-history appendices; the pledge text is preserved, while the core has received the editorial and authoring revisions recorded in docs/SOURCE-PROVENANCE.json. The presence of drafted text does not establish owner approval of a new community rule.
 
 **Read first:** the owner reply settles the old RD/E items, expressly includes visibility grievances, and replaces device autopay with browser reminders and member-signed payments. Those are incorporated here. The remaining substantive community choices use double-brace decision fields, listed in docs/DECISIONS.md. No recommended default is silently adopted.
 
@@ -35,7 +36,7 @@ The deployment artifact must be exported only after the community’s decision f
 | Token profile | Conventional non-rebasing, non-fee ERC-20 with six decimals |
 | Community IANA time zone | `{{COMMUNITY_TIMEZONE}}`; chosen by the community's deployer |
 | Initial Coverage Requirement (CR) | `{{INITIAL_CR_IN_TOKEN_BASE_UNITS}}` |
-| Applicable community-law/forum selection | `{{INTERNAL_LAW_AND_FORUM_OR_NO_SELECTION}}`, subject to Article 23 |
+| Applicable community-law/forum selection | Defined in Article 23.1 |
 | Adopted community choices | Complete every substantive choice field in the applicable clauses before adoption |
 | Separately adopted pledge SHA-256 | `{{ADOPTED_PLEDGE_SHA256}}` |
 | Publication profile | SHA-256 over the exact UTF-8/LF core bytes as specified in Article 21; deployer verifies the commitment convention |
@@ -110,11 +111,13 @@ This charter supplies community rules and software-related explanations. Regulat
 
 The core scope concerns creator-channel publishing, moderation, access and monetization on YouTube's main service, Shorts, Live, posts, channel pages and associated creator features.
 
-Select `{{ADJACENT_SERVICE_SCOPE}}` for YouTube Music/Official Artist Channels, YouTube Kids-related actions and AdSense payment/account actions. Specify the action covered and its connection to a covered channel. An audience-setting action on a creator's channel is distinct from publishing inside a separate service. Standalone non-YouTube business disputes are not included merely because Google operates the service.
+{{ADJACENT_SERVICE_SCOPE}}
+
+An audience-setting action on a creator's channel is distinct from publishing inside a separate service. Standalone non-YouTube business disputes are not included merely because Google operates the service.
 
 ### 2.2 Actors and attribution [NORM]
 
-Select `{{THIRD_PARTY_SCOPE}}`: platform action/inaction only, or also third-party misuse through YouTube's systems.
+{{THIRD_PARTY_SCOPE}}
 
 A claim involving a rightsholder, complainant, impersonator or reporter must identify the relevant system, act and policy/legal theory. It must distinguish the third party's conduct from YouTube's own decision or alleged failure to apply a rule. A dispute outside these systems does not become covered merely because a participant is a creator.  
 
@@ -138,19 +141,31 @@ Articles 8 and 9 and Schedule D govern:
 
 **C8 is covered.** It requires the specific policy/consistency theory and evidence in Article 8; a view decline alone is insufficient.
 
-A separate category may cover failure to act on harassment/targeted abuse. Select `{{HARASSMENT_INACTION_SCOPE}}`: include a separate **C12** branch for alleged platform failure to apply an identified harassment rule, or expressly exclude it. C10 complaint-system abuse does not silently substitute for that distinct grievance.  
+{{HARASSMENT_INACTION_SCOPE}}
+
+C10 complaint-system abuse does not silently substitute for a distinct harassment-inaction grievance.
 
 ### 2.4 Policy and law
 
 A claim must identify which policy, agreement or legal rule is relevant and why it applies to the action and claimant. The creator's residence, affected territory, platform contracting entity, service, date and type of process may all matter.
 
-**This charter does not establish a universal US-law floor, choose whichever jurisdiction is most favorable, or make every EU/UK/Canadian rule apply solely because a creator resides there.** Distinguish community fairness judgments from assertions of an enforceable legal entitlement. Record uncertain applicability instead of presenting it as settled. Select `{{LEGAL_SCOPE_AND_REVIEW_RULE}}` before adoption.  
+**This charter does not establish a universal US-law floor, choose whichever jurisdiction is most favorable, or make every EU/UK/Canadian rule apply solely because a creator resides there.** Distinguish community fairness judgments from assertions of an enforceable legal entitlement. Record uncertain applicability instead of presenting it as settled.
+
+{{LEGAL_SCOPE_AND_REVIEW_RULE}}
 
 ### 2.5 Exclusions and boundaries [NORM]
 
 Exclude unrelated non-YouTube-platform disputes, ordinary criticism without a covered policy/system issue, fabricated claims, and claims without the required channel relationship or incident-period eligibility.
 
-Select `{{PREEXISTING_INCIDENT_RULE}}`, `{{CHANNEL_RELATIONSHIP_RULE}}` and `{{HACKED_CHANNEL_SCOPE}}` expressly. The contract's incident-period coverage requirements always apply. A present consequence of an older event is not automatically a new eligible incident.
+**Pre-existing incidents:**
+
+{{PREEXISTING_INCIDENT_RULE}}
+
+**Hacked-channel scope:**
+
+{{HACKED_CHANNEL_SCOPE}}
+
+The contract's incident-period coverage requirements always apply. A present consequence of an older event is not automatically a new eligible incident. Channel relationships are governed by Article 5.
 
 A genuine underlying violation defeats a claim that falsely asserts compliance. It does not automatically answer a separate allegation about an excessive penalty, unequal treatment or defective process: that allegation must independently satisfy a covered category and identify its governing rule. Another creator's apparent escape from enforcement does not itself establish an entitlement.
 
@@ -225,13 +240,27 @@ A Stage 2B filing is not a whitelist and does not reopen days 1–15. See Articl
 
 ### 5.1 Eligibility choices [NORM]
 
-Resolve `{{MEMBERSHIP_AND_SUPPORTER_RULE}}`, `{{MINIMUM_AGE_RULE}}`, `{{CHANNEL_RELATIONSHIP_RULE}}` and `{{CHANNEL_VERIFICATION_METHOD}}`. Specify whether supporters may join and whether any supporter can be a claimant; do not infer claimant status from paying alone. Specify treatment of team channels, MCNs, multiple channels and duplicate memberships.
+**Membership and supporters:**
+
+{{MEMBERSHIP_AND_SUPPORTER_RULE}}
+
+**Age and capacity:**
+
+{{MINIMUM_AGE_RULE}}
+
+**Channel relationship:**
+
+{{CHANNEL_RELATIONSHIP_RULE}}
+
+**Verification:**
+
+{{CHANNEL_VERIFICATION_METHOD}}
 
 Verification should demonstrate relevant channel control or authorized operation without demanding passwords or private keys. A public challenge code is an available method, not a YouTube-mandated ten-minute rule.
 
 ### 5.2 Admission and coverage [CONTRACT]
 
-Admission involves the Advocate invitation, receiving-leader approval and the applicant's acceptance through invitation, approval and acceptance; an invitation alone is not completed membership or coverage. The joining-pledge transaction records the pledge.
+Admission requires an invitation from the Advocate, approval from the receiving subgroup leader, and acceptance by the applicant; an invitation alone is not completed membership or coverage. The joining-pledge transaction records the pledge.
 
 Ordinary coverage requires the appropriate payment and valid subgroup, with full period funding under the selected profile. A founder's initialization savings-only period and a newcomer's optional savings-only month do **not** create claim eligibility; Article 13 gives the current amounts. No new admissions occur during fracture, although existing members may reorganize for a future period.  
 
@@ -243,7 +272,9 @@ Members protect their keys, review the exact payment, preserve relevant notices,
 
 ## Article 6. Subgroups
 
-### 6.1 Validity and reorganization [CONTRACT]
+### 6.1 Validity and reorganization
+
+**v1.0 membership limit [NORM]:** the community must not exceed 70 members. The Advocate must observe this limit when admitting members. Deployment tooling checks the founding roster; do not assume an older contract enforces this admission cap.
 
 A valid subgroup has 4–7 paid members at the prescribed close; at least three valid subgroups are required. Coverage attaches through subgroup validity, not individual willingness to pay alone. Reorganizations and new subgroup assignments take effect in a future premium period, including during fracture for existing members.
 
@@ -282,7 +313,9 @@ Only the **secretary** signs the Advocate replacement transaction. A leader reso
 
 Leaders approve incoming assignments to their own groups, facilitate review, advise the secretary and form the internal non-claim dispute body. They do not whitelist, globally admit/remove members, set CR or coerce Stage 3 choices.
 
-Select `{{LEADER_SELECTION_RULE}}` for the community's off-chain nomination process. The on-chain leader-replacement authorizer is the outgoing leader, or the secretary after the protocol's **seven elapsed days of recorded leader inactivity**. A subgroup vote is a norm; it does not replace that authorization.
+{{LEADER_SELECTION_RULE}}
+
+The on-chain leader-replacement authorizer is the outgoing leader, or the secretary after the protocol's seven elapsed days of recorded leader inactivity. A subgroup vote is a norm; it does not replace that authorization.
 
 A leader with a material conflict recuses from the advisory or disciplinary task, not from the financial obligations of a covered period. Consultation thresholds, if any, use the selected Article 11 rule and are not an on-chain veto.  
 
@@ -365,13 +398,23 @@ The corpus name `policies-current` is not a currency guarantee. An index, conten
 
 ### 8.7 Incident identity and timeliness
 
-Select `{{INCIDENT_DATE_RULE}}`: first adverse action, the particular distinct action claimed, or final platform decision, with explicit rules for escalating/continuing events. Preserve the whole chronology whichever rule is chosen. Do not reset a clock merely by relabeling the same action.
+{{INCIDENT_DATE_RULE}}
+
+Preserve the whole chronology. Do not reset a clock merely by relabeling the same action.
 
 The working norm is to whitelist within **36 calendar days** of the incident. The app warns about staleness; the contract does not reject solely for age. Explain delay and apply the adopted timeliness norm honestly. A late claim is not automatically factually false, and a successful transaction does not establish charter compliance.  
 
 ### 8.8 Remedies, reversals and duplication
 
-Select `{{REMEDY_PREREQUISITE_RULE}}` and `{{REVERSAL_TREATMENT_RULE}}`. This charter does not make filing a counter-notification, lawsuit or CCB case a prerequisite.
+**Remedies:**
+
+{{REMEDY_PREREQUISITE_RULE}}
+
+**Reversals:**
+
+{{REVERSAL_TREATMENT_RULE}}
+
+This charter does not make filing a counter-notification, lawsuit or CCB case a prerequisite.
 
 Record remedies attempted, available deadlines, risk-based reasons for not using a route and subsequent outcomes. Platform reversal is material evidence, not a reason to erase history.
 
@@ -391,7 +434,9 @@ One active claim per claimant/incident period is the protocol baseline. Related 
 
 The claimant bears the burden of supporting the covered grievance. The secretary and reviewers must also consider counterevidence rather than act as advocates for approval.
 
-Select `{{PROOF_STANDARD}}` in plain language. Express the adopted standard precisely, including how unresolved uncertainty is treated. Do not reduce a difficult qualitative judgment to a made-up numeric confidence score. More complex causal claims ordinarily need better corroboration, not an unexplained change of standard.
+{{PROOF_STANDARD}}
+
+Do not reduce a qualitative judgment to a made-up numeric confidence score. More complex causal claims ordinarily need better corroboration, not an unexplained change of standard.
 
 The two-tier test organizes the inquiry; it does not itself choose the final standard.  
 
@@ -463,7 +508,7 @@ Merit alone does not create a guaranteed whitelist or payment. The secretary's d
 
 ### 11.2 Consultation
 
-Select `{{LEADER_CONSULTATION_RULE}}`, including any quorum, treatment of recusals, abstentions and unavailable leaders. Any quorum and treatment of non-response must be expressly adopted.
+{{LEADER_CONSULTATION_RULE}}
 
 Consultation is advisory and its record is off-chain, even when hash-committed. A secretary's self-claim requires disclosure, an app warning and recorded consultation with the other non-conflicted leaders. A privacy pledge is necessary where adopted but is not sufficient to authorize every private file. Use Article 15's permitted subset.  
 
@@ -477,7 +522,9 @@ Only the secretary signs the whitelist transaction on days 1–15. It freezes el
 
 **There is no internal appeals process for a declined claim.** Do not create a claim-appeal tribunal through Article 16's non-claim dispute process.
 
-Select `{{MATERIAL_NEW_EVIDENCE_RULE}}` for corrected pre-whitelist submissions, genuinely new incidents and any permitted new-evidence submission. A once-only refiling right and a permanent same-action ban must not be implied unless expressly adopted. Any submission must still satisfy duplicate, coverage, timing and freeze rules; no refiling mechanism cancels a frozen whitelist.  
+{{MATERIAL_NEW_EVIDENCE_RULE}}
+
+Every submission must still satisfy duplicate, coverage, timing and freeze rules; no refiling mechanism cancels a frozen whitelist.
 
 ## Article 12. Member evaluation and Stage 3
 
@@ -504,9 +551,9 @@ Do not upload private exhibits to a third-party model merely because they are in
 
 During Stage 3 an eligible member may:
 
-- **Explicitly finalize :** irrevocably record that outcome for the incident period; a later defect for that period is rejected.
+- **Explicitly finalize:** irrevocably record that outcome for the incident period; a later defect for that period is rejected.
 - **Do nothing:** automatically finalize at close if covered and not defected, even if offline, without keys, or without a fresh per-period authorization.
-- **Defect :** where eligible and not already finalized, permanently exit and immediately receive all original own funds.
+- **Defect:** where eligible and not already finalized, permanently exit and immediately receive all original own funds.
 
 There is no abstention, revocation or selective approve-one/reject-another outcome for the same period. Graceful exit does not create one. Record honest dissent in the off-chain discussion without misrepresenting its protocol effect.  
 
@@ -610,7 +657,9 @@ Authentic, voluntary calls to read, share, comment or support a creator are not 
 
 The community forbids threats, harassment, doxxing, coordinated abuse, deceptive reporting, repetitive spam, artificial metrics, coercion and unlawful interference. Advocacy must not expose unnecessary private information or pressure a member to approve a claim.
 
-A stricter community campaign rule, if chosen as `{{ADVOCACY_CAMPAIGN_RULE}}`, must be identified as the community's choice rather than falsely attributed to YouTube. Conduct is an off-chain norm; the contract does not detect abuse or automatically punish it. Any removal follows Article 16 and future-period timing.  
+{{ADVOCACY_CAMPAIGN_RULE}}
+
+Conduct is an off-chain norm; the contract does not detect abuse or automatically punish it. Any removal follows Article 16 and future-period timing.
 
 ### 14.4 Paid-claim record and later outcomes
 
@@ -627,9 +676,11 @@ Correct the record promptly when material facts change. A later reversal does no
 | Claimant | Own source material and review packet; lawful withholding/explanation remains possible |
 | Secretary | Necessary unredacted review packet, subject to lawful restrictions |
 | Authorized evidence helper | Only the subset needed for administration; no automatic right to every private file |
-| Subgroup leaders | The charter-selected subset under `{{LEADER_EVIDENCE_ACCESS_RULE}}`, not every unredacted exhibit by default |
+| Subgroup leaders | The subset stated below; not every unredacted exhibit by default |
 | Covered members | Redacted claim and permitted evidence needed for review |
 | Public | Only separately authorized publication |
+
+{{LEADER_EVIDENCE_ACCESS_RULE}}
 
 These access classes are separate from the two validity tiers. Private claimant/counsel files are not presumed shareable merely because a claim was filed. A URL, role title or signed confidentiality promise is not by itself access authorization.  
 
@@ -651,7 +702,9 @@ Corrections create a new identified version/addendum. Deleting access does not r
 
 ### 15.4 Retention, deletion and personal data
 
-Select `{{EVIDENCE_RETENTION_POLICY}}` before adoption. It must distinguish raw private evidence, redacted community material, declined packets and public records; identify purpose, duration or review criterion, responsible person, lawful holds and deletion/access-removal process.
+{{EVIDENCE_RETENTION_POLICY}}
+
+Retention must distinguish raw private evidence, redacted community material, declined packets and public records; identify purpose, duration or review criterion, responsible person, lawful holds and deletion/access-removal process.
 
 Adopt justified retention criteria and response procedures. Follow any applicable shorter or different statutory deadline; no fixed example period is a universal legal requirement.
 
@@ -669,7 +722,9 @@ Insufficient proof is not automatically fraud. Deliberate fabrication, material 
 
 ### 16.2 Non-claim dispute process
 
-The Advocate receives internal complaints; non-conflicted subgroup leaders have final internal mediation authority under this charter. Select `{{DISCIPLINE_AND_DISPUTE_RULE}}` for feasible quorum, recusals, notice/response and an impartial fallback when too few unconflicted leaders remain.
+The Advocate receives internal complaints; non-conflicted subgroup leaders have final internal mediation authority under this charter.
+
+{{DISCIPLINE_AND_DISPUTE_RULE}}
 
 Do not adopt a three/five/seven-leader quorum that becomes impossible after recusals without a fallback. Separate a request to revise an allegation or remedy misconduct from an impermissible internal appeal of a declined claim.
 
@@ -701,7 +756,7 @@ Except for eligible defectors, remaining savings and queued refunds release only
 
 ### 17.3 Defection
 
-defection is available only during Stage 3 to the protocol-defined eligible member, before an explicit finalization. It permanently exits the member and pushes all original own funds immediately, including a next-period premium already paid. Other members' savings are not debited at that instant; the later close check allocates the resulting obligations.
+Defection is available only during Stage 3 to the protocol-defined eligible member, before an explicit finalization. It permanently exits the member and pushes all original own funds immediately, including a next-period premium already paid. Other members' savings are not debited at that instant; the later close check allocates the resulting obligations.
 
 ## Article 18. Fracture and recovery
 
@@ -750,8 +805,8 @@ Retain required records under Article 15. A fresh community may be proposed, but
 | Emergency | Listed successors' signatures within 24 hours of each other; days 16–26 only; once per period |
 | Differing emergency nominations | Top-ranked successor on the whole list, not the higher-ranked nominee |
 | Automatic | Secretary exit taking effect installs the top-ranked successor structurally, including the specified overlay cases |
-| Advocate replacement | Secretary Advocate replacement; a leader resolution is only a request/norm |
-| Leader replacement | Outgoing leader subgroup-leader replacement, or secretary after the recorded seven-day inactivity condition |
+| Advocate replacement | Secretary signs the Advocate replacement transaction; a leader resolution is only a request/norm |
+| Leader replacement | Outgoing leader signs the leader-replacement transaction, or the secretary after the recorded seven-day inactivity condition |
 
 Role changes preserve financial obligations and clocks. Apply the specified list maintenance/replaced-secretary placement rule; do not invent extra powers or a new succession transaction. Coordinate authorized evidence access without assuming a role change erases a predecessor's downloaded data.  
 
@@ -787,13 +842,17 @@ Actual code execution determines transactions; it does not prove conformity or e
 
 Keep separately identifiable records of filings, writeups, frozen commitments, actual finalizations/defections, payments, injections, fracture/recovery, terminations, corrections and publication consents.
 
-Periodically publish an appropriately aggregated summary under `{{REPORTING_AND_PUBLICATION_RULE}}`. Include clear denominators, unsettled outcomes and material limitations; avoid exposing private claims or implying every filed case was approved.
+{{REPORTING_AND_PUBLICATION_RULE}}
+
+Include clear denominators, unsettled outcomes and material limitations; avoid exposing private claims or implying every filed case was approved.
 
 Public mirrors and printable reports are aids. Chain receipts establish the on-chain events; private evidence access, off-chain reasoning and source availability require their own records. No promise of permanent public hosting overrides the adopted retention/privacy rule.
 
 ## Article 23. Legal and compliance limits
 
 ### 23.1 Actual law and internal choices
+
+{{INTERNAL_LAW_AND_FORUM_OR_NO_SELECTION}}
 
 The community and its participants remain responsible for applicable obligations. The selected internal law/forum clause cannot exclude mandatory law or establish that courts have no jurisdiction. Failure to select a forum does not remove external rights.
 
@@ -865,7 +924,7 @@ Use a convenient accessible format. The form records substance; a particular fil
 | Access and constraints | Authorized viewers, restricted material, withheld items/reasons and lawful substitutes |
 | Manifest | Version, file hashes/bytes, access labels, canonicalization profile and verified publication/export |
 | Truth statement | Claimant confirms good-faith accuracy, material counterevidence disclosure and duty to correct |
-| claim filing receipt | Record after submission; filing does not mean whitelisting |
+| Claim filing receipt | Record after submission; filing does not mean whitelisting |
 
 Do not require an impossible certification that no conceivable NDA, privacy or access issue exists. Ask what restrictions were identified, what permissions are relied upon and what was withheld.
 
@@ -1107,7 +1166,7 @@ The source critique concerns an earlier version. Schedule B and the live deadlin
 
 1. Read the current handoff, the pinned protocol references and the actual deployment instructions. Confirm versions; do not assume a citation label identifies the latest file.
 2. Extract the unique unresolved fields from the actual charter core. At this guide’s creation there are **30**: the critique’s 22 policy fields, the additional substantive internal-law/forum selection, six identity/configuration fields, and the separately computed pledge digest. Counts may change after edits; the file, not this historical count, determines the remaining work.
-3. Treat `INTERNAL_LAW_AND_FORUM_OR_NO_SELECTION` as a substantive choice, even though it appears in F.1. Discuss it with the legal-scope card below. The pledge digest is computed from the approved pledge; it is not a preference the founders invent.
+3. Treat `INTERNAL_LAW_AND_FORUM_OR_NO_SELECTION` as a substantive choice; its full rule slot is in Article 23.1, referenced from F.1. Discuss it with the legal-scope card below. The pledge digest is computed from the approved pledge; it is not a preference the founders invent.
 4. Ask who will participate in adoption and what off-chain decision process the founders agree to use: consensus, a stated vote threshold or another explicit process. Record participants, authority, treatment of conflicts and unresolved dissent. Do not assume the requester represents every founder, require unanimity without their choice, or imply this process becomes an on-chain vote.
 5. Explain the financial basics before asking for preferences: silence finalizes; explicit finalization locks out later defection; ordinary/graceful exit retains covered-period obligations; defection is permanent; shortfalls, subgroup validity and fracture affect people who stay.
 6. Group discussion into short sessions: scope/membership; claim judgment; governance/privacy; support/publication; then consistency and deployment. Offer two or three decisions at a time rather than twenty-two essay questions.
@@ -1508,7 +1567,7 @@ After each decision, identify every affected article, glossary term, pledge item
 | Retention, confidentiality, publication, appeals | Mandatory deletion before the chosen review need; permanent public exposure promised without authorization |
 | Reporting and advocacy | Publishing private content merely because a paid-claim record is expected; confusing a member’s own speech with official representation |
 
-Search all occurrences of a selected field and related words. Replace the field with final adopted language, update surrounding text and remove inconsistent options. Do not hide substantive values in a mutable link or an agent’s private notes.
+Search every occurrence of the selected topic and related words. Store its complete adopted Markdown clause in decisions.json and retain its unique standalone {{KEY}} slot in HANDOFF.md. Update surrounding text and remove inconsistent options; render performs the slot replacement and records exact clause byte spans. Do not inline a selected rule by deleting its slot, or hide substantive values in mutable links or private notes. See docs/ADOPTION.md for this authoring contract and migration of older workspaces.
 
 ### Make financial consequences understandable
 

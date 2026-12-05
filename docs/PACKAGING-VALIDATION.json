@@ -68,5 +68,48 @@
       "check": "GitHub remote publication or Actions execution",
       "status": "NOT_PERFORMED"
     }
-  ]
+  ],
+  "scope": "Initial packaging results below are historical; reviewRevision records subsequent checks. Repository remote state can change independently.",
+  "reviewRevision": {
+    "date": "2026-12-04",
+    "name": "Gemini authoring and preflight fixes",
+    "results": [
+      {
+        "check": "Root charter helper regression suite",
+        "status": "PASS",
+        "tests": 61,
+        "platform": "Windows; Python 3.13.7"
+      },
+      {
+        "check": "Doctor: runtime integrity and authoring inventories",
+        "status": "PASS",
+        "files": 101
+      },
+      {
+        "check": "Portable documentation and generated workspace links",
+        "status": "PASS"
+      },
+      {
+        "check": "Pinned runtime source modifications",
+        "status": "NONE"
+      },
+      {
+        "check": "Runtime TypeScript/typecheck/build checks",
+        "status": "NOT_RERUN",
+        "notes": "Unchanged runtime; initial results retained above"
+      },
+      {
+        "check": "Linux Foundry/runtime CI job",
+        "status": "CONFIGURED_NOT_RUN"
+      },
+      {
+        "check": "Native Foundry or real local/testnet/mainnet transactions",
+        "status": "NOT_RUN"
+      },
+      {
+        "check": "GitHub push / Actions execution for this revision",
+        "status": "NOT_PERFORMED"
+      }
+    ]
+  }
 }

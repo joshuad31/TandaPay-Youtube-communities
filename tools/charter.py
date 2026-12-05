@@ -2,6 +2,8 @@
 """Offline charter artifact tooling. No wallet transactions or NotebookLM API."""
 from __future__ import annotations
 import argparse
+from collections import Counter
+import os
 import hashlib
 import json
 import re
@@ -24,6 +26,8 @@ CONFIG_FIELDS = {
 }
 COMPUTED_FIELD = "ADOPTED_PLEDGE_SHA256"
 FIELD = re.compile(r"\{\{([A-Z0-9_]+)\}\}")
+MIN_COMMUNITY_MEMBERS = 12
+MAX_COMMUNITY_MEMBERS = 70
 ADDRESS = re.compile(r"0x[0-9a-fA-F]{40}\Z")
 
 
@@ -89,6 +93,50 @@ def valid_text(value, label):
     require(value not in ("TODO", "TBD", "REPLACE_ME"), f"{label}: unresolved value")
     return value
 
+def valid_clause(value, label):
+    """A complete adopted Markdown block, never a table-cell fragment."""
+    require(isinstance(value, str) and value.strip(), f"{label}: supply the adopted clause")
+    value = value.replace("\r\n", "\n").replace("\r", "\n").strip()
+    require(not any(token in value for token in ("{{", "}}", "<!--", "-->", chr(96) * 3, "~~~")),
+            f"{label}: unresolved token, extraction marker or code fence in clause")
+    require(not re.search(r"^#{1,3}\s", value, re.M),
+            f"{label}: use paragraphs/lists/tables or level-four subheadings, not article headings")
+    require(not re.search(r"^\s*(TODO|TBD|REPLACE_ME)\b", value, re.M),
+            f"{label}: unresolved clause")
+    return value
+
+
+def authoring_core(text):
+    core = assert_boundaries(text)
+    template = assert_boundaries((ROOT / TEMPLATE).read_text(encoding="utf-8"))
+    require(Counter(FIELD.findall(core)) == Counter(FIELD.findall(template)),
+            "Missing, duplicated or unknown authoring slot: retain all template fields; "
+            "put adopted rule text in decisions.json, not directly in a removed slot")
+    keys = set(FIELD.findall(template)) - CONFIG_FIELDS - {COMPUTED_FIELD}
+    for key in keys:
+        require(len(re.findall(r"^\{\{" + re.escape(key) + r"\}\}$", core, re.M)) == 1,
+                f"{key}: keep exactly one standalone full-line rule slot")
+    return core
+
+
+def rebase_workspace_links(text, workspace):
+    """Rebase only outside-core links; the immutable source interior is untouched."""
+    start, end = MARKERS["charter"]
+    a, z = text.index(start) + len(start), text.index(end)
+    def rebase(part):
+        def change(match):
+            target = match.group(2)
+            raw = target.strip("<>")
+            if raw.startswith(("#", "/")) or re.match(r"[a-zA-Z][a-zA-Z0-9+.-]*:", raw):
+                return match.group(0)
+            filename, separator, fragment = raw.partition("#")
+            rel = os.path.relpath(ROOT / filename, workspace).replace(os.sep, "/")
+            suffix = separator + fragment if separator else ""
+            rewritten = rel + suffix
+            return match.group(1) + ("<" + rewritten + ">" if " " in rewritten else rewritten) + ")"
+        return re.sub(r"(\[[^\]]+\]\()(<[^>]+>|[^\s)]+)\)", change, part)
+    return rebase(text[:a]) + text[a:z] + rebase(text[z:])
+
 
 def approval_text(value, label):
     require(isinstance(value, str) and value.strip() and value.strip().lower() not in ("todo", "tbd", "pending"),
@@ -107,7 +155,9 @@ def new_workspace(slug):
     target = ROOT / "workspaces" / slug
     require(not target.exists(), "Workspace already exists; choose another slug")
     text = (ROOT / TEMPLATE).read_text(encoding="utf-8")
+    authoring_core(text)
     fields = all_fields(text)
+    text = rebase_workspace_links(text, target)
     decisions = {
         "formatVersion": 1,
         "configuration": {key: None for key in sorted(CONFIG_FIELDS)},
@@ -126,7 +176,8 @@ def new_workspace(slug):
     (target / "README.md").write_text(
         "# Private community workspace\n\n"
         "Use the agent facilitation guide. Record real selections in decisions.json; edit HANDOFF.md "
-        "for substantive cross-reference, glossary, criteria and prompt improvements.\n\n"
+        "for surrounding cross-references, glossary, criteria and prompts. Retain every standalone rule slot; "
+        "decisions.json supplies its exact adopted Markdown clause. Workspace links are rebased; commands run from the repository root.\n\n"
         "render creates review candidates. Community acceptance of those exact hashes is required "
         "for export. This folder is ignored by Git; publish approved artifacts deliberately.\n",
         encoding="utf-8", newline="\n")
@@ -136,11 +187,11 @@ def new_workspace(slug):
 def render_memory(workspace):
     workspace = Path(workspace)
     text = (workspace / "HANDOFF.md").read_text(encoding="utf-8-sig").replace("\r\n", "\n").replace("\r", "\n")
+    core_template = authoring_core(text)
     expected = all_fields((ROOT / TEMPLATE).read_text(encoding="utf-8"))
     choices = load_json(workspace / "decisions.json")
-    require(choices.get("formatVersion") == 1, "Unsupported decisions format")
-    config = choices.get("configuration", {})
-    decisions = choices.get("decisions", {})
+    validate_schema(choices, load_json(ROOT / "config/decisions.schema.json"))
+    config, decisions = choices["configuration"], choices["decisions"]
     required_decisions = set(expected) - CONFIG_FIELDS - {COMPUTED_FIELD}
     require(set(config) == CONFIG_FIELDS, "Configuration fields must exactly match template")
     require(set(decisions) == required_decisions, "Decision fields must exactly match template")
@@ -148,38 +199,56 @@ def render_memory(workspace):
     replacements = {key: valid_text(config.get(key), key) for key in CONFIG_FIELDS}
     require(re.fullmatch(r"[1-9][0-9]*", replacements["INITIAL_CR_IN_TOKEN_BASE_UNITS"]) is not None,
             "Initial CR must be positive integer token base units")
+    clauses = {}
     for key, record in decisions.items():
-        require(isinstance(record, dict), f"{key}: expected decision object")
         approval_text(record.get("selection"), f"{key}.selection")
         approval_text(record.get("consequences"), f"{key}.consequences")
         approval_text(record.get("approval_record"), f"{key}.approval_record")
-        replacements[key] = valid_text(record.get("text"), key)
-    # Replacing the entire code span avoids leaving adopted clauses in inline code.
-    def fill(source, values):
+        clauses[key] = valid_clause(record.get("text"), key)
+    def fill_config(source, values):
         for key, value in values.items():
             escaped = value.replace("|", r"\|")
             source = source.replace(chr(96) + "{{" + key + "}}" + chr(96), escaped)
             source = source.replace("{{" + key + "}}", escaped)
         return source
-    text = fill(text, replacements)
-    pledge = extract(text, "pledge")
-    require(not FIELD.search(pledge.decode("utf-8")), "Pledge still has unresolved fields")
+    pledge = fill_config(extract(text, "pledge").decode("utf-8"), replacements).encode("utf-8")
+    require(not FIELD.search(pledge.decode("utf-8")), "Pledge has unresolved fields; do not embed its own digest")
     pledge_hash = digest(pledge)
-    text = fill(text, {COMPUTED_FIELD: pledge_hash})
-    core = assert_boundaries(text).encode("utf-8")
-    require(not FIELD.search(core.decode("utf-8")), "Core still has unresolved fields")
-    require(re.search(r"(?:^|\n)\s*(?:TODO|TBD|REPLACE_ME)\b", core.decode("utf-8")) is None,
+    prepared = fill_config(core_template, {**replacements, COMPUTED_FIELD: pledge_hash})
+    pattern = re.compile(r"^\{\{(" + "|".join(re.escape(k) for k in sorted(clauses)) + r")\}\}$", re.M)
+    core_bytes = bytearray()
+    ledger = {}
+    previous = 0
+    for match in pattern.finditer(prepared):
+        core_bytes.extend(prepared[previous:match.start()].encode("utf-8"))
+        key = match.group(1)
+        clause = clauses[key].encode("utf-8")
+        start_byte = len(core_bytes)
+        core_bytes.extend(clause)
+        ledger[key] = {"text": clauses[key], "sha256": digest(clause),
+                       "startByte": start_byte, "endByte": len(core_bytes)}
+        previous = match.end()
+    core_bytes.extend(prepared[previous:].encode("utf-8"))
+    core = bytes(core_bytes)
+    require(set(ledger) == required_decisions, "A selected clause was not emitted")
+    rendered = core.decode("utf-8")
+    require(not FIELD.search(rendered), "Core still has unresolved fields")
+    require(not re.search(r"(?:^|\n)\s*(?:TODO|TBD|REPLACE_ME)\b", rendered),
             "Core contains unresolved drafting tokens")
-    require(pledge_hash in core.decode("utf-8"), "Core must pin the separate pledge digest")
+    require(not re.search(r"Appendix [KLM]|(?<![A-Za-z0-9])[A-Za-z]:[\\/]|chatgpt\.com/c/", rendered),
+            "Adopted clause contains private/editorial references")
+    require("## Schedule F." not in rendered, "Mutable deadlines in charter")
+    require(pledge_hash in rendered, "Core must pin the separate pledge digest")
     manifest = {
-        "formatVersion": 1, "status": "REVIEW_CANDIDATE", "algorithm": "sha256",
+        "formatVersion": 2, "status": "REVIEW_CANDIDATE", "algorithm": "sha256",
         "encoding": "UTF-8; LF; no BOM; exact marker interior",
         "artifacts": {
             "charter": {"file": "charter.md", "sha256": digest(core)},
             "pledge": {"file": "pledge.md", "sha256": pledge_hash},
         },
         "community": config, "notebookUrl": load_json(workspace / "notebooklm.json")["url"],
-        "note": "Syntax and byte identity are not proof of consent, legal compliance or protocol correctness.",
+        "decisionClauses": ledger,
+        "note": "Clause byte spans bind the audit to the artifact, not proof of consent, semantic consistency or legal compliance.",
     }
     return core, pledge, manifest
 
@@ -206,7 +275,7 @@ def render(workspace):
 def verify_bundle(bundle):
     bundle = Path(bundle)
     manifest = load_json(bundle / "manifest.json")
-    require(manifest.get("formatVersion") == 1 and manifest.get("algorithm") == "sha256",
+    require(manifest.get("formatVersion") in (1, 2) and manifest.get("algorithm") == "sha256",
             "Unsupported manifest")
     artifacts = manifest.get("artifacts", {})
     require(set(artifacts) == {"charter", "pledge"}, "Need charter and pledge artifacts")
@@ -224,6 +293,23 @@ def verify_bundle(bundle):
         values[kind] = decoded
     require("## Schedule F." not in values["charter"], "Mutable deadlines in charter")
     require(artifacts["pledge"]["sha256"] in values["charter"], "Pledge digest not pinned")
+    if manifest["formatVersion"] == 2:
+        ledger = manifest.get("decisionClauses", {})
+        require(set(ledger) == set(load_json(ROOT / "config/decision-map.json")), "Missing clause audit records")
+        data = values["charter"].encode("utf-8")
+        spans = []
+        for key, entry in ledger.items():
+            clause = valid_clause(entry.get("text"), key).encode("utf-8")
+            a, z = entry.get("startByte"), entry.get("endByte")
+            require(type(a) is int and type(z) is int and 0 <= a < z <= len(data),
+                    f"{key}: invalid clause byte span")
+            require(data[a:z] == clause and digest(clause) == entry.get("sha256"),
+                    f"{key}: audit text differs from exported clause")
+            spans.append((a, z))
+        previous_end = 0
+        for a, z in sorted(spans):
+            require(a >= previous_end, "Clause audit spans overlap")
+            previous_end = z
     if manifest.get("status") == "APPROVED_ARTIFACTS":
         check_acceptance(load_json(bundle / "approval.json"), manifest)
     return manifest
@@ -248,6 +334,9 @@ def export(workspace, approval_path):
     require(manifest.get("status") == "REVIEW_CANDIDATE", "Expected review candidate")
     core, pledge, current = render_memory(workspace)
     require(current["artifacts"] == manifest["artifacts"], "Working artifacts changed; render/review again")
+    require(current["decisionClauses"] == manifest.get("decisionClauses"),
+            "Review clause audit differs from current decision records")
+    require(current["community"] == manifest["community"], "Review configuration metadata changed")
     approval = check_acceptance(load_json(approval_path), manifest)
     release = workspace / "release"
     require(not release.exists(), "Release exists; create a new workspace/version, do not overwrite approval")
@@ -264,10 +353,12 @@ def export(workspace, approval_path):
 
 def validate_schema(value, schema, at="$"):
     """Subset used by the bundled deployment/claim schemas; no generic JSON Schema claim."""
-    types = {"object": dict, "array": list, "string": str, "integer": int, "boolean": bool}
+    types = {"object": dict, "array": list, "string": str, "integer": int, "boolean": bool, "null": type(None)}
     typ = schema.get("type")
     if typ:
-        require(typ in types and isinstance(value, types[typ]) and not (typ == "integer" and isinstance(value, bool)),
+        candidates = typ if isinstance(typ, list) else [typ]
+        require(any(kind in types and isinstance(value, types[kind]) and
+                    not (kind == "integer" and isinstance(value, bool)) for kind in candidates),
                 f"{at}: wrong type")
     if "enum" in schema:
         require(value in schema["enum"], f"{at}: unsupported selection")
@@ -300,6 +391,8 @@ def validate_schema(value, schema, at="$"):
 
 def validate_roster(config, pledge_hash):
     members, groups = config["initialMembers"], config["initialSubgroups"]
+    require(MIN_COMMUNITY_MEMBERS <= len(members) <= MAX_COMMUNITY_MEMBERS,
+            "v1.0 founding roster must contain 12-70 members")
     keys = [m["key"].lower() for m in members]
     require(len(set(keys)) == len(keys) and all(int(k, 16) for k in keys), "Founder keys must be nonzero and unique")
     require(config["secretary"].lower() in keys and config["advocate"].lower() in keys,
@@ -315,6 +408,18 @@ def validate_roster(config, pledge_hash):
     require(all(m["joiningPledgeHash"].lower().removeprefix("0x") == pledge_hash for m in members),
             "Founder pledge differs from approved shared pledge")
 
+    warnings = []
+    secretary_id = keys.index(config["secretary"].lower()) + 1
+    if secretary_id in config["successorMemberIds"]:
+        warnings.append("SECRETARY_IN_SUCCESSORS: permitted by bundled contract, but may leave a fallback targeting the incumbent; review ranking and distinct backups.")
+    return warnings
+
+
+def rpc_quantity(value, method):
+    require(isinstance(value, str) and re.fullmatch(r"0x[0-9a-fA-F]+", value) is not None,
+            f"{method}: expected nonempty hexadecimal RPC data")
+    return int(value, 16)
+
 
 def rpc_read(url, method, params):
     require(url.startswith(("http://", "https://")), "RPC must use HTTP(S)")
@@ -325,7 +430,7 @@ def rpc_read(url, method, params):
             result = json.load(response)
     except Exception:
         raise Invalid(f"{method}: RPC request failed (endpoint and credentials suppressed)") from None
-    require("error" not in result and "result" in result, f"{method}: RPC returned an error")
+    require(isinstance(result, dict) and "error" not in result and "result" in result, f"{method}: RPC returned an error")
     return result["result"]
 
 
@@ -348,7 +453,7 @@ def prepare_deployment(workspace, rpc=False):
     schema = load_json(ROOT / "runtime/docs/community-config.schema.json")
     validate_schema(config, schema)
     require(int(config["communityId"], 16) != 0, "Community ID cannot be zero")
-    validate_roster(config, pledge_hash)
+    warnings = validate_roster(config, pledge_hash)
     require(int(config["tokenAddress"], 16) != 0, "Token address cannot be zero")
     profile = manifest["community"]
     require(config["communityName"] == profile["COMMUNITY_NAME"], "Community name differs from charter")
@@ -374,13 +479,15 @@ def prepare_deployment(workspace, rpc=False):
         except (OSError, subprocess.TimeoutExpired):
             raise Invalid("Need Node or an IANA timezone database to validate the zone") from None
     if rpc:
-        require(int(rpc_read(config["rpcUrl"], "eth_chainId", []), 16) == config["chainId"], "RPC chain-ID mismatch")
-        require(rpc_read(config["rpcUrl"], "eth_getCode", [config["tokenAddress"], "latest"]) not in ("0x", "0x0"), "Token has no code")
+        require(rpc_quantity(rpc_read(config["rpcUrl"], "eth_chainId", []), "eth_chainId") == config["chainId"], "RPC chain-ID mismatch")
+        code = rpc_read(config["rpcUrl"], "eth_getCode", [config["tokenAddress"], "latest"])
+        require(isinstance(code, str) and re.fullmatch(r"0x(?:[0-9a-fA-F]{2})+", code) is not None,
+                "eth_getCode: token has no code or returned malformed bytecode")
         decimals = rpc_read(config["rpcUrl"], "eth_call", [{"to": config["tokenAddress"], "data": "0x313ce567"}, "latest"])
-        require(int(decimals, 16) == 6, "RPC token decimals differ")
+        require(rpc_quantity(decimals, "decimals()") == 6, "RPC token decimals differ")
     output = workspace / "deployment/community-config.json"
     write_json(output, config)
-    return {"status": "CONFIG_READY", "path": str(output), "networkReadsVerified": bool(rpc),
+    return {"status": "CONFIG_READY", "path": str(output), "networkReadsVerified": bool(rpc), "warnings": warnings,
             "note": "No transaction sent. Token behavior, builds, deployment authorization and post-deployment verification remain separate."}
 
 
@@ -476,7 +583,16 @@ def doctor():
                 "research/notebooklm.json", "claim-registry/STATUS.md", "runtime/SNAPSHOT.json"]
     for rel in required:
         require((ROOT / rel).is_file(), f"Missing {rel}")
-    fields = all_fields((ROOT / TEMPLATE).read_text(encoding="utf-8"))
+    template_text = (ROOT / TEMPLATE).read_text(encoding="utf-8")
+    authoring_core(template_text)
+    fields = all_fields(template_text)
+    require(set(fields) - CONFIG_FIELDS - {COMPUTED_FIELD} ==
+            set(load_json(ROOT / "config/decision-map.json")),
+            "Decision map differs from template rule slots")
+    decisions_schema = load_json(ROOT / "config/decisions.schema.json")
+    require(set(decisions_schema["properties"]["decisions"]["properties"]) ==
+            set(load_json(ROOT / "config/decision-map.json")),
+            "Decision schema differs from template rule slots")
     require(load_json(ROOT / "research/notebooklm.json")["url"] == NOTEBOOK, "Unexpected default NotebookLM address")
     snapshot = load_json(ROOT / "runtime/SNAPSHOT.json")
     for record in snapshot["files"]:

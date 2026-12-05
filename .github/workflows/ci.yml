@@ -16,3 +16,34 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python -m unittest discover -s tests -v
       - run: python tools/charter.py doctor
+  runtime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: runtime
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: runtime/package-lock.json
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+          cache: false
+      - name: Record toolchain versions
+        run: |
+          node --version
+          npm --version
+          forge --version
+      - run: npm ci
+      - name: Compile contracts for ABI parity
+        run: forge build
+      - run: forge test -vv
+      - run: npm test
+      - run: npm run typecheck
+      - run: npm run build

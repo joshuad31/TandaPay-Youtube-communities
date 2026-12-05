@@ -32,7 +32,7 @@ The source critique concerns an earlier version. Schedule B and the live deadlin
 
 1. Read the current handoff, the pinned protocol references and the actual deployment instructions. Confirm versions; do not assume a citation label identifies the latest file.
 2. Extract the unique unresolved fields from the actual charter core. At this guide’s creation there are **30**: the critique’s 22 policy fields, the additional substantive internal-law/forum selection, six identity/configuration fields, and the separately computed pledge digest. Counts may change after edits; the file, not this historical count, determines the remaining work.
-3. Treat `INTERNAL_LAW_AND_FORUM_OR_NO_SELECTION` as a substantive choice, even though it appears in F.1. Discuss it with the legal-scope card below. The pledge digest is computed from the approved pledge; it is not a preference the founders invent.
+3. Treat `INTERNAL_LAW_AND_FORUM_OR_NO_SELECTION` as a substantive choice; its full rule slot is in Article 23.1, referenced from F.1. Discuss it with the legal-scope card below. The pledge digest is computed from the approved pledge; it is not a preference the founders invent.
 4. Ask who will participate in adoption and what off-chain decision process the founders agree to use: consensus, a stated vote threshold or another explicit process. Record participants, authority, treatment of conflicts and unresolved dissent. Do not assume the requester represents every founder, require unanimity without their choice, or imply this process becomes an on-chain vote.
 5. Explain the financial basics before asking for preferences: silence finalizes; explicit finalization locks out later defection; ordinary/graceful exit retains covered-period obligations; defection is permanent; shortfalls, subgroup validity and fracture affect people who stay.
 6. Group discussion into short sessions: scope/membership; claim judgment; governance/privacy; support/publication; then consistency and deployment. Offer two or three decisions at a time rather than twenty-two essay questions.
@@ -433,7 +433,7 @@ After each decision, identify every affected article, glossary term, pledge item
 | Retention, confidentiality, publication, appeals | Mandatory deletion before the chosen review need; permanent public exposure promised without authorization |
 | Reporting and advocacy | Publishing private content merely because a paid-claim record is expected; confusing a member’s own speech with official representation |
 
-Search all occurrences of a selected field and related words. Replace the field with final adopted language, update surrounding text and remove inconsistent options. Do not hide substantive values in a mutable link or an agent’s private notes.
+Search every occurrence of the selected topic and related words. Store its complete adopted Markdown clause in decisions.json and retain its unique standalone {{KEY}} slot in HANDOFF.md. Update surrounding text and remove inconsistent options; render performs the slot replacement and records exact clause byte spans. Do not inline a selected rule by deleting its slot, or hide substantive values in mutable links or private notes. See docs/ADOPTION.md for this authoring contract and migration of older workspaces.
 
 ### Make financial consequences understandable
 

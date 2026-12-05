@@ -10,7 +10,7 @@ The admission/approval records can contain personal information. Workspaces are 
 ## 2. Prepare actual runtime input
 Fill workspace/deployment.input.json with the selected chain, token, RPC, community ID, initial CR, founding roster, roles, ordered successors and confirmations. No sample addresses are real choices.
 
-Charter identity strings must include the exact chain ID and token symbol/address; amounts are positive integer six-decimal token base units. The tool checks identities against the approved charter, the bundled runtime schema and the founding groups. It fills only blank charter/pledge hashes; a conflicting nonblank hash is rejected.
+Charter identity strings must include the exact chain ID and token symbol/address; amounts are positive integer six-decimal token base units. The tool checks identities against the approved charter, the bundled runtime schema and the founding groups, and enforces the v1.0 12–70 founding-roster range. This root check does not add an on-chain cap to the unchanged runtime. An incumbent secretary in the successor list produces a warning because the bundled contract permits it; review the ranking and real backups. It fills only blank charter/pledge hashes; a conflicting nonblank hash is rejected.
 
 ```sh
 python tools/charter.py prepare-deployment --workspace workspaces/my-community

@@ -3,15 +3,18 @@
   "source": "TandaPay charter research",
   "handoff": {
     "originalSha256": "ee9a8190386a33173cf2c3b9e6747b5a367101fe1d41a1e87a66c12aadd4b728",
-    "repositorySha256": "6a0430ac67d65ed897ede41258bff0f993879ac909e5a29af9e8d23e50df04fb",
-    "corePreserved": true,
-    "pledgePreserved": true
+    "repositorySha256": "c4e18b85c3455ab9a75b40b4efe7bb8ce092d56b7924c7882abca4100ca0898d",
+    "corePreserved": false,
+    "pledgePreserved": true,
+    "initialRepositorySha256": "6a0430ac67d65ed897ede41258bff0f993879ac909e5a29af9e8d23e50df04fb",
+    "initialCorePreserved": true
   },
   "transformations": [
     "Omitted private editorial/source-history appendices K/L",
-    "Preserved canonical core and separate pledge text",
+    "Initial packaging preserved the imported core and separate pledge; later authoring revision 4 changes the template core, not any adopted release",
     "Portable decision/source pointers",
     "Historical predecessor explicitly non-deployment source",
-    "Added exact NotebookLM URL only in external operating records"
+    "Added exact NotebookLM URL only in external operating records",
+    "Revision 4: standalone multiline rule slots; deduplicated/moved rule slots; corrected five editorial scars; added owner-specified 70-member admission norm; aligned external facilitation instructions"
   ]
 }

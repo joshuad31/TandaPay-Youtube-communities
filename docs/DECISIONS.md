@@ -1,6 +1,6 @@
 # Community decision register
 
-Resolve choices in the core itself. A mutable operating register cannot supply or later change a substantive answer. Candidate answers below are **options to consider**, not defaults.
+Resolve choices in the exported core itself. Author each complete adopted clause in decisions.json; the renderer inserts it into the corresponding standalone HANDOFF.md slot and records its exact emitted byte span. Retain the slots while revising surrounding prose. See [ADOPTION.md](ADOPTION.md). A mutable operating register cannot supply or later change a substantive answer. Candidate answers below are **options to consider**, not defaults.
 
 | Decision | Core field(s) / status | What to decide |
 |---|---|---|

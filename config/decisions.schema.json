@@ -1,7 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Decision record shape; CLI also enforces the actual field inventory",
+  "title": "Community choices: exact field inventory and Markdown clause source",
   "type": "object",
+  "additionalProperties": false,
   "required": [
     "formatVersion",
     "configuration",
@@ -13,16 +14,1041 @@
       "const": 1
     },
     "configuration": {
-      "type": "object"
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "COMMUNITY_NAME",
+        "CHARTER_VERSION",
+        "CHAIN_NAME_AND_CHAIN_ID",
+        "TOKEN_SYMBOL_AND_TOKEN_ADDRESS",
+        "COMMUNITY_TIMEZONE",
+        "INITIAL_CR_IN_TOKEN_BASE_UNITS"
+      ],
+      "properties": {
+        "COMMUNITY_NAME": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "CHARTER_VERSION": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "CHAIN_NAME_AND_CHAIN_ID": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "TOKEN_SYMBOL_AND_TOKEN_ADDRESS": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "COMMUNITY_TIMEZONE": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "INITIAL_CR_IN_TOKEN_BASE_UNITS": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        }
+      }
     },
     "decisions": {
-      "type": "object"
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ADJACENT_SERVICE_SCOPE",
+        "THIRD_PARTY_SCOPE",
+        "HARASSMENT_INACTION_SCOPE",
+        "LEGAL_SCOPE_AND_REVIEW_RULE",
+        "INTERNAL_LAW_AND_FORUM_OR_NO_SELECTION",
+        "PREEXISTING_INCIDENT_RULE",
+        "CHANNEL_RELATIONSHIP_RULE",
+        "HACKED_CHANNEL_SCOPE",
+        "MEMBERSHIP_AND_SUPPORTER_RULE",
+        "MINIMUM_AGE_RULE",
+        "CHANNEL_VERIFICATION_METHOD",
+        "INCIDENT_DATE_RULE",
+        "REMEDY_PREREQUISITE_RULE",
+        "REVERSAL_TREATMENT_RULE",
+        "PROOF_STANDARD",
+        "LEADER_CONSULTATION_RULE",
+        "MATERIAL_NEW_EVIDENCE_RULE",
+        "LEADER_SELECTION_RULE",
+        "ADVOCACY_CAMPAIGN_RULE",
+        "LEADER_EVIDENCE_ACCESS_RULE",
+        "EVIDENCE_RETENTION_POLICY",
+        "DISCIPLINE_AND_DISPUTE_RULE",
+        "REPORTING_AND_PUBLICATION_RULE"
+      ],
+      "properties": {
+        "ADJACENT_SERVICE_SCOPE": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "selection",
+            "text",
+            "consequences",
+            "approval_record"
+          ],
+          "properties": {
+            "selection": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "text": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1,
+              "description": "Complete adopted Markdown block. Rendered verbatim into this field's standalone slot; no unresolved values, marker comments or code fences."
+            },
+            "consequences": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "approval_record": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            }
+          }
+        },
+        "THIRD_PARTY_SCOPE": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "selection",
+            "text",
+            "consequences",
+            "approval_record"
+          ],
+          "properties": {
+            "selection": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "text": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1,
+              "description": "Complete adopted Markdown block. Rendered verbatim into this field's standalone slot; no unresolved values, marker comments or code fences."
+            },
+            "consequences": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "approval_record": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            }
+          }
+        },
+        "HARASSMENT_INACTION_SCOPE": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "selection",
+            "text",
+            "consequences",
+            "approval_record"
+          ],
+          "properties": {
+            "selection": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "text": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1,
+              "description": "Complete adopted Markdown block. Rendered verbatim into this field's standalone slot; no unresolved values, marker comments or code fences."
+            },
+            "consequences": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "approval_record": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            }
+          }
+        },
+        "LEGAL_SCOPE_AND_REVIEW_RULE": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "selection",
+            "text",
+            "consequences",
+            "approval_record"
+          ],
+          "properties": {
+            "selection": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "text": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1,
+              "description": "Complete adopted Markdown block. Rendered verbatim into this field's standalone slot; no unresolved values, marker comments or code fences."
+            },
+            "consequences": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "approval_record": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            }
+          }
+        },
+        "INTERNAL_LAW_AND_FORUM_OR_NO_SELECTION": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "selection",
+            "text",
+            "consequences",
+            "approval_record"
+          ],
+          "properties": {
+            "selection": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "text": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1,
+              "description": "Complete adopted Markdown block. Rendered verbatim into this field's standalone slot; no unresolved values, marker comments or code fences."
+            },
+            "consequences": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "approval_record": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            }
+          }
+        },
+        "PREEXISTING_INCIDENT_RULE": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "selection",
+            "text",
+            "consequences",
+            "approval_record"
+          ],
+          "properties": {
+            "selection": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "text": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1,
+              "description": "Complete adopted Markdown block. Rendered verbatim into this field's standalone slot; no unresolved values, marker comments or code fences."
+            },
+            "consequences": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "approval_record": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            }
+          }
+        },
+        "CHANNEL_RELATIONSHIP_RULE": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "selection",
+            "text",
+            "consequences",
+            "approval_record"
+          ],
+          "properties": {
+            "selection": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "text": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1,
+              "description": "Complete adopted Markdown block. Rendered verbatim into this field's standalone slot; no unresolved values, marker comments or code fences."
+            },
+            "consequences": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "approval_record": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            }
+          }
+        },
+        "HACKED_CHANNEL_SCOPE": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "selection",
+            "text",
+            "consequences",
+            "approval_record"
+          ],
+          "properties": {
+            "selection": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "text": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1,
+              "description": "Complete adopted Markdown block. Rendered verbatim into this field's standalone slot; no unresolved values, marker comments or code fences."
+            },
+            "consequences": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "approval_record": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            }
+          }
+        },
+        "MEMBERSHIP_AND_SUPPORTER_RULE": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "selection",
+            "text",
+            "consequences",
+            "approval_record"
+          ],
+          "properties": {
+            "selection": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "text": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1,
+              "description": "Complete adopted Markdown block. Rendered verbatim into this field's standalone slot; no unresolved values, marker comments or code fences."
+            },
+            "consequences": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "approval_record": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            }
+          }
+        },
+        "MINIMUM_AGE_RULE": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "selection",
+            "text",
+            "consequences",
+            "approval_record"
+          ],
+          "properties": {
+            "selection": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "text": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1,
+              "description": "Complete adopted Markdown block. Rendered verbatim into this field's standalone slot; no unresolved values, marker comments or code fences."
+            },
+            "consequences": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "approval_record": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            }
+          }
+        },
+        "CHANNEL_VERIFICATION_METHOD": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "selection",
+            "text",
+            "consequences",
+            "approval_record"
+          ],
+          "properties": {
+            "selection": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "text": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1,
+              "description": "Complete adopted Markdown block. Rendered verbatim into this field's standalone slot; no unresolved values, marker comments or code fences."
+            },
+            "consequences": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "approval_record": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            }
+          }
+        },
+        "INCIDENT_DATE_RULE": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "selection",
+            "text",
+            "consequences",
+            "approval_record"
+          ],
+          "properties": {
+            "selection": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "text": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1,
+              "description": "Complete adopted Markdown block. Rendered verbatim into this field's standalone slot; no unresolved values, marker comments or code fences."
+            },
+            "consequences": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "approval_record": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            }
+          }
+        },
+        "REMEDY_PREREQUISITE_RULE": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "selection",
+            "text",
+            "consequences",
+            "approval_record"
+          ],
+          "properties": {
+            "selection": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "text": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1,
+              "description": "Complete adopted Markdown block. Rendered verbatim into this field's standalone slot; no unresolved values, marker comments or code fences."
+            },
+            "consequences": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "approval_record": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            }
+          }
+        },
+        "REVERSAL_TREATMENT_RULE": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "selection",
+            "text",
+            "consequences",
+            "approval_record"
+          ],
+          "properties": {
+            "selection": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "text": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1,
+              "description": "Complete adopted Markdown block. Rendered verbatim into this field's standalone slot; no unresolved values, marker comments or code fences."
+            },
+            "consequences": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "approval_record": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            }
+          }
+        },
+        "PROOF_STANDARD": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "selection",
+            "text",
+            "consequences",
+            "approval_record"
+          ],
+          "properties": {
+            "selection": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "text": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1,
+              "description": "Complete adopted Markdown block. Rendered verbatim into this field's standalone slot; no unresolved values, marker comments or code fences."
+            },
+            "consequences": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "approval_record": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            }
+          }
+        },
+        "LEADER_CONSULTATION_RULE": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "selection",
+            "text",
+            "consequences",
+            "approval_record"
+          ],
+          "properties": {
+            "selection": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "text": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1,
+              "description": "Complete adopted Markdown block. Rendered verbatim into this field's standalone slot; no unresolved values, marker comments or code fences."
+            },
+            "consequences": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "approval_record": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            }
+          }
+        },
+        "MATERIAL_NEW_EVIDENCE_RULE": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "selection",
+            "text",
+            "consequences",
+            "approval_record"
+          ],
+          "properties": {
+            "selection": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "text": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1,
+              "description": "Complete adopted Markdown block. Rendered verbatim into this field's standalone slot; no unresolved values, marker comments or code fences."
+            },
+            "consequences": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "approval_record": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            }
+          }
+        },
+        "LEADER_SELECTION_RULE": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "selection",
+            "text",
+            "consequences",
+            "approval_record"
+          ],
+          "properties": {
+            "selection": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "text": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1,
+              "description": "Complete adopted Markdown block. Rendered verbatim into this field's standalone slot; no unresolved values, marker comments or code fences."
+            },
+            "consequences": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "approval_record": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            }
+          }
+        },
+        "ADVOCACY_CAMPAIGN_RULE": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "selection",
+            "text",
+            "consequences",
+            "approval_record"
+          ],
+          "properties": {
+            "selection": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "text": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1,
+              "description": "Complete adopted Markdown block. Rendered verbatim into this field's standalone slot; no unresolved values, marker comments or code fences."
+            },
+            "consequences": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "approval_record": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            }
+          }
+        },
+        "LEADER_EVIDENCE_ACCESS_RULE": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "selection",
+            "text",
+            "consequences",
+            "approval_record"
+          ],
+          "properties": {
+            "selection": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "text": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1,
+              "description": "Complete adopted Markdown block. Rendered verbatim into this field's standalone slot; no unresolved values, marker comments or code fences."
+            },
+            "consequences": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "approval_record": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            }
+          }
+        },
+        "EVIDENCE_RETENTION_POLICY": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "selection",
+            "text",
+            "consequences",
+            "approval_record"
+          ],
+          "properties": {
+            "selection": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "text": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1,
+              "description": "Complete adopted Markdown block. Rendered verbatim into this field's standalone slot; no unresolved values, marker comments or code fences."
+            },
+            "consequences": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "approval_record": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            }
+          }
+        },
+        "DISCIPLINE_AND_DISPUTE_RULE": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "selection",
+            "text",
+            "consequences",
+            "approval_record"
+          ],
+          "properties": {
+            "selection": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "text": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1,
+              "description": "Complete adopted Markdown block. Rendered verbatim into this field's standalone slot; no unresolved values, marker comments or code fences."
+            },
+            "consequences": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "approval_record": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            }
+          }
+        },
+        "REPORTING_AND_PUBLICATION_RULE": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "selection",
+            "text",
+            "consequences",
+            "approval_record"
+          ],
+          "properties": {
+            "selection": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "text": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1,
+              "description": "Complete adopted Markdown block. Rendered verbatim into this field's standalone slot; no unresolved values, marker comments or code fences."
+            },
+            "consequences": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "approval_record": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            }
+          }
+        }
+      }
     },
     "adoption_process": {
       "type": [
         "string",
         "null"
-      ]
+      ],
+      "minLength": 1
     }
   }
 }

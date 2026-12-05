@@ -1,5 +1,6 @@
 """Meaningful boundary, acceptance, configuration and research-contract checks."""
 import copy
+import io
 import json
 import tempfile
 import unittest
@@ -121,11 +122,122 @@ class CharterToolsTests(unittest.TestCase):
         with self.assertRaises(c.Invalid):
             c.render(self.workspace)
 
-    def test_substantive_pipe_is_escaped(self):
+    def test_substantive_pipe_is_preserved_in_block(self):
         self.choices["decisions"]["PROOF_STANDARD"]["text"] = "Compare support | counterevidence"
         self.save_choices()
         core, _, _ = c.render_memory(self.workspace)
-        self.assertIn(b"support \\| counterevidence", core)
+        self.assertIn(b"support | counterevidence", core)
+        self.assertNotIn(b"support \\| counterevidence", core)
+
+    def test_configuration_pipe_is_still_escaped_in_table(self):
+        self.choices["configuration"]["COMMUNITY_NAME"] = "Creators | Together"
+        self.save_choices()
+        self.assertIn(b"Creators \\| Together", c.render_memory(self.workspace)[0])
+
+    def test_multiline_clause_and_utf8_byte_audit_match_artifact(self):
+        key = "DISCIPLINE_AND_DISPUTE_RULE"
+        clause = ("Members receive notice and a résumé of the complaint.\n\n"
+                  "1. Allow seven days to respond.\n2. Recuse conflicted reviewers.\n\n"
+                  "| Situation | Fallback |\n|---|---|\n| No quorum | Record unresolved |")
+        self.choices["decisions"][key]["text"] = clause
+        self.save_choices()
+        core, _, manifest = c.render_memory(self.workspace)
+        entry = manifest["decisionClauses"][key]
+        self.assertEqual(core[entry["startByte"]:entry["endByte"]], clause.encode("utf-8"))
+        self.assertEqual(entry["text"], clause)
+        self.assertEqual(entry["sha256"], c.digest(clause.encode("utf-8")))
+        self.assertEqual(set(manifest["decisionClauses"]), set(self.choices["decisions"]))
+        self.release()
+
+    def test_all_policy_slots_are_unique_standalone_blocks(self):
+        core = c.authoring_core(self.template)
+        for key in self.choices["decisions"]:
+            with self.subTest(key=key):
+                self.assertEqual(core.count("{{" + key + "}}"), 1)
+                self.assertIn("\n{{" + key + "}}\n", core)
+
+    def test_missing_duplicate_embedded_and_outside_core_slots_fail(self):
+        slot = "{{PROOF_STANDARD}}"
+        changes = {
+            "inlined": self.template.replace(slot, "Already edited clause"),
+            "duplicate": self.template.replace(slot, slot + "\n" + slot),
+            "embedded": self.template.replace(slot, "Select " + slot),
+            "outside": self.template.replace(slot, "").replace(
+                "<!-- END CHARTER CORE -->", "<!-- END CHARTER CORE -->\n" + slot),
+            "config-missing": self.template.replace("{{COMMUNITY_NAME}}", "Name"),
+            "unknown": self.template.replace(slot, "{{UNKNOWN_RULE}}"),
+        }
+        for name, text in changes.items():
+            with self.subTest(name=name):
+                (self.workspace / "HANDOFF.md").write_text(text, encoding="utf-8")
+                with self.assertRaises(c.Invalid):
+                    c.render(self.workspace)
+
+    def test_clause_cannot_inject_article_or_unresolved_parameter(self):
+        for text in ("## Article 99. Surprise", "A {{UNRESOLVED}} rule", "TODO decide later"):
+            with self.subTest(text=text), self.assertRaises(c.Invalid):
+                c.valid_clause(text, "TEST")
+
+    def test_schema_rejects_unknown_keys_and_wrong_clause_type(self):
+        schema = c.load_json(c.ROOT / "config/decisions.schema.json")
+        for mutate in (
+            lambda d: d.update({"unreviewed": True}),
+            lambda d: d["decisions"]["PROOF_STANDARD"].update({"typo": "rule"}),
+            lambda d: d["decisions"]["PROOF_STANDARD"].update({"text": ["wrong type"]}),
+        ):
+            choices = copy.deepcopy(self.choices)
+            mutate(choices)
+            with self.assertRaises(c.Invalid):
+                c.validate_schema(choices, schema)
+
+    def test_audit_tampering_is_rejected_even_with_unchanged_artifact_hash(self):
+        c.render(self.workspace)
+        original = c.load_json(self.workspace / "review/manifest.json")
+        key = "PROOF_STANDARD"
+        for field, value in (("text", "A different rule"), ("startByte", 0), ("sha256", "0" * 64)):
+            with self.subTest(field=field):
+                changed = copy.deepcopy(original)
+                changed["decisionClauses"][key][field] = value
+                c.write_json(self.workspace / "review/manifest.json", changed)
+                with self.assertRaises(c.Invalid):
+                    c.verify_bundle(self.workspace / "review")
+        changed = copy.deepcopy(original)
+        del changed["decisionClauses"][key]
+        c.write_json(self.workspace / "review/manifest.json", changed)
+        with self.assertRaises(c.Invalid):
+            c.verify_bundle(self.workspace / "review")
+
+    def test_export_checks_audit_mapping_not_just_clause_presence(self):
+        c.render(self.workspace)
+        approval = self.approval()
+        manifest = c.load_json(self.workspace / "review/manifest.json")
+        # Both spans remain valid, but their governance-field identities are swapped.
+        ledger = manifest["decisionClauses"]
+        first, second = "PROOF_STANDARD", "INCIDENT_DATE_RULE"
+        ledger[first], ledger[second] = ledger[second], ledger[first]
+        c.write_json(self.workspace / "review/manifest.json", manifest)
+        c.verify_bundle(self.workspace / "review")
+        c.write_json(self.workspace / "approval.json", approval)
+        with self.assertRaises(c.Invalid):
+            c.export(self.workspace, self.workspace / "approval.json")
+
+    def test_legacy_bundle_verification_remains_readable(self):
+        c.render(self.workspace)
+        manifest = c.load_json(self.workspace / "review/manifest.json")
+        manifest["formatVersion"] = 1
+        del manifest["decisionClauses"]
+        c.write_json(self.workspace / "review/manifest.json", manifest)
+        self.assertEqual(c.verify_bundle(self.workspace / "review")["formatVersion"], 1)
+
+    def test_workspace_links_resolve_without_changing_core(self):
+        import re
+        text = c.rebase_workspace_links(self.template, self.workspace)
+        self.assertEqual(c.extract(text, "charter"), c.extract(self.template, "charter"))
+        self.assertEqual(c.extract(text, "pledge"), c.extract(self.template, "pledge"))
+        for target in re.findall(r"\[[^\]]+\]\(([^)]+)\)", text):
+            target = target.strip("<>")
+            if ":" not in target and not target.startswith("#"):
+                self.assertTrue((self.workspace / target.split("#")[0]).is_file(), target)
 
     def test_render_is_deterministic_and_not_approval(self):
         c.render(self.workspace)
@@ -281,6 +393,56 @@ class CharterToolsTests(unittest.TestCase):
             self.assertEqual([call.args[1] for call in rpc.call_args_list],
                              ["eth_chainId", "eth_getCode", "eth_call"])
             self.assertTrue(result["networkReadsVerified"])
+
+    def test_malformed_rpc_values_return_clean_stop(self):
+        self.release()
+        c.write_json(self.workspace / "deployment.input.json", self.deployment_config())
+        responses = (["0x"], [None], ["not-hex"], ["0x7a69", None], ["0x7a69", "0x"],
+                     ["0x7a69", "0x6000", "0x"], ["0x7a69", "0x6000", 6])
+        for values in responses:
+            with self.subTest(values=values):
+                error = io.StringIO()
+                with mock.patch.object(c, "rpc_read", side_effect=values), mock.patch("sys.stderr", error):
+                    code = c.main(["prepare-deployment", "--workspace", str(self.workspace), "--rpc"])
+                self.assertEqual(code, 2)
+                self.assertTrue(error.getvalue().startswith("STOP:"))
+                self.assertNotIn("Traceback", error.getvalue())
+
+    def sized_deployment_config(self, size):
+        config = self.deployment_config()
+        # Balance groups so every subgroup is valid, including over-limit fixtures.
+        count = (size + 6) // 7
+        widths = [size // count + (i < size % count) for i in range(count)]
+        members, groups = [], []
+        for group_id, width in enumerate(widths, 1):
+            groups.append({"leaderMemberId": len(members) + 1, "metadataHash": "0x" + "c" * 64})
+            for _ in range(width):
+                members.append({"key": "0x" + f"{len(members) + 1:040x}",
+                                "subgroupId": group_id, "joiningPledgeHash": None})
+        config["initialMembers"], config["initialSubgroups"] = members, groups
+        return config
+
+    def test_70_member_profile_accepts_boundary(self):
+        self.release()
+        config = self.sized_deployment_config(70)
+        c.write_json(self.workspace / "deployment.input.json", config)
+        self.assertEqual(c.prepare_deployment(self.workspace)["status"], "CONFIG_READY")
+
+    def test_71_and_80_member_rosters_fail_despite_valid_groups(self):
+        self.release()
+        for size in (71, 80):
+            with self.subTest(size=size):
+                c.write_json(self.workspace / "deployment.input.json", self.sized_deployment_config(size))
+                with self.assertRaisesRegex(c.Invalid, "12-70"):
+                    c.prepare_deployment(self.workspace)
+
+    def test_incumbent_successor_is_allowed_with_explicit_warning(self):
+        self.release()
+        config = self.deployment_config()
+        config["successorMemberIds"] = [1, 2, 3]
+        c.write_json(self.workspace / "deployment.input.json", config)
+        result = c.prepare_deployment(self.workspace)
+        self.assertIn("SECRETARY_IN_SUCCESSORS", result["warnings"][0])
 
     def research_request(self):
         claim = c.load_json(c.ROOT / "claim-registry/claim.example.json")
