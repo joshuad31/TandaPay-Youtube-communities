@@ -6,27 +6,44 @@ TandaPay lets **a community of 12–70 members in v1.0** write its own clear rul
 
 ## What a paid claim means
 
-A paid claim is a **financially backed attestation under a published charter**. Its meaning depends on that charter, the evidence available to reviewers, the recorded member outcomes and the community's independence.
+A paid claim is a **financially backed judgment under a published charter**. Members put their own money behind a decision that a creator’s grievance meets their agreed rules. The payment is a fixed community commitment, rather than a calculation of lost ad revenue.
 
-It is evidence for others to assess—not proof that the creator is right, that YouTube broke a rule, or that every member actively reviewed the case. Silence finalizes under the pledge. The record must distinguish explicit decisions from that default.
+It gives others evidence to assess. It does not prove that the creator is right, that YouTube broke a rule, or that every member read the case. Members who take no action are counted as accepting, so the record should distinguish active decisions from inaction. Payment does not guarantee reinstatement, monetization or a successful appeal.
 
-The payment is a fixed commitment under the protocol, not a calculation of lost ad revenue. Its purpose is to give the community a reason to examine the grievance seriously and support the claimant beyond the payout. It does not guarantee reinstatement, monetization or a successful appeal.
+## Privacy comes first
 
-## Why dissent matters
+**Claims are redacted even within the community.** The claimant and secretary can review the full packet. Subgroup leaders receive only the material their charter authorizes, which may include unredacted evidence. Other members see a redacted claim and permitted supporting material.
 
-Members pledge to reject claims they believe fail their charter. During the permitted Stage 3 window, an eligible member who has not already explicitly finalized can defect, permanently leave and receive their own funds back. The resulting shortfalls and structural consequences affect those who remain.
+**No claim or evidence is published outside the community unless the claimant agrees**, with any other necessary permissions also respected. Blockchain transactions and commitments remain public; that does not make the underlying claim public. Each community must provide its charter’s storage and access controls. This repository does not operate an evidence-hosting service. See [evidence access and storage](runtime/docs/EVIDENCE-STORAGE.md).
 
-At least 12% defection among the covered incident-period members triggers fracture. Fracture creates pressure; it does not automatically terminate the community or prove a claim false. A community can fracture and recover. Termination can also result from funding or subgroup failures rather than a demonstrated false allegation.
+## Why a small honest minority is enough
 
-Survival alone is not a credibility guarantee: controlled wallets, loyalty blocs, outside funding or off-chain inducements can weaken the signal. An outsider should examine the actual charter, public evidence, meaningful financial participation, membership independence and the history of claims, dissent, funding and recovery.
+A majority vote lets a large faction approve a claim over everyone else’s objections. TandaPay gives dissent a financial consequence: **an eligible member can refuse to fund a claim approved for payment, take their own funds back and leave permanently** during a short dissent window, provided they have not already committed to accepting it.
 
-Read [what a TandaPay verdict means—and its limits](docs/WHAT-A-VERDICT-MEANS.md).
+Their departure puts pressure on those who stay:
+
+1. Remaining members’ savings must help cover the missing contribution to the claim.
+2. A missing contribution to the next payment period creates another funding gap.
+3. Keeping the same level of coverage with fewer members raises each person’s premium.
+4. Groups that become too small can lose coverage and create further funding shortfalls.
+
+Enough departures put the community into a restricted recovery period, with refunds delayed and strict conditions for continuing. Rising costs can prompt further exits. **A minority can make a disputed payout costly enough to bring down the community, even when a majority wanted it approved.**
+
+In the project owner’s reported simulation scenario, a **60-member community lost roughly a quarter of its members to defection and formally terminated in 78% of runs**. Under those model assumptions, a minority of around 20–25% can make collapse more likely than survival. This is a simulation result, not a measured real-world collapse rate; the underlying run data is not bundled here and the figure has not been independently reproduced for this README.
+
+**Why that deters collusion:** approving a bad claim is only part of a faction’s problem. It must also keep enough people willing and able to pay after objectors leave. Covering shortfalls or persuading others to stay can be expensive. Evidence of payments for support would undermine the verdict’s credibility, although secret collusion and off-chain bribes remain possible.
+
+Collapse depends on funding, group structure and how members respond, rather than a single guaranteed headcount. That uncertainty is part of the intended deterrent. It also means collapse alone cannot establish that a claim was false, and survival cannot establish that nobody honestly objected.
+
+**For outsiders:** when a claimant chooses to publish a claim, examine both its evidence and the community’s response. Payment followed by survival and collapse following dissent are different, costly signals. Neither is proof. Check the actual reasons for departures, funding failures and recovery before drawing a conclusion.
+
+The signal weakens when one person controls many wallets, loyalty keeps a faction together regardless of the evidence, outside funding or off-chain bribes sustain it, or too few members are willing to object. Survival is especially open to those alternative explanations. Read [what a TandaPay verdict means—and its limits](docs/WHAT-A-VERDICT-MEANS.md).
 
 ## What this repository helps your community do
 
 This is **charter technology**: templates, guided community decisions, research workflows and deployment tools. An agent helps founders compare choices and understand consequences, then implements the rules they actually adopt. The agent does not choose the community's judgments for it.
 
-The [NotebookLM corpus](https://notebook.google.com/notebook/d09be407-90d6-4c5a-acfa-7efc57b44823) supports source research about a particular grievance. It does not decide the claim. Manual question-pack and cited-brief helpers are included; the custom automated claim registry is still future work.
+The public [NotebookLM corpus](https://notebook.google.com/notebook/d09be407-90d6-4c5a-acfa-7efc57b44823) supports source research about a particular grievance. It does not decide the claim. Manual question-pack and cited-brief helpers are included; the custom automated claim registry is still future work.
 
 **v1.0 community limit: 70 members.** A community still needs at least three valid subgroups of 4–7 members. Larger examples or capacities in legacy runtime material do not expand this release's supported community size.
 
@@ -34,7 +51,7 @@ The [NotebookLM corpus](https://notebook.google.com/notebook/d09be407-90d6-4c5a-
 
 Give this repository's GitHub address to your agent and say:
 
-> Read AGENTS.md and START-HERE.md. Help our founding community customize and adopt its charter using the facilitation guide. Explain options and consequences; do not choose our governance rules. Produce verified charter/pledge artifacts and prepare an authorized deployment using the bundled runtime. Our NotebookLM corpus is already loaded; use the configured notebook for manual source research. Do not claim a registry or NotebookLM API exists.
+> Read AGENTS.md and START-HERE.md. Help our founding community customize and adopt its charter using the facilitation guide. Explain options and consequences; do not choose our governance rules. Produce verified charter/pledge artifacts and prepare an authorized deployment using the bundled runtime. Use the configured public NotebookLM notebook for manual source research; its corpus is already loaded. Do not claim a registry or NotebookLM API exists.
 
 **This is a repository for community-owned charter technology.** It includes a portable template, neutral decision menus, offline artifact tools, a pinned deployment-runtime snapshot, and a manual claim-research workflow.
 
@@ -76,7 +93,7 @@ Render is a review candidate; export validates a recorded acceptance of exact ha
 | Existing TandaPay runtime source, tests, web app, simulator and deploy tools | Bundled under runtime/, pinned by file hashes |
 | A particular community's rules/roster/chain/token | Must be chosen and verified by that community |
 | Public testnet, wallet and production acceptance | Must be evidenced for the intended build/environment; not implied by this repository |
-| NotebookLM corpus | Owner reports it is loaded at the configured URL; account access must be checked |
+| NotebookLM corpus | Public notebook at the configured URL; sources are already loaded |
 | Automated claim registry / NotebookLM question-and-answer connector | **Not implemented**; manual query-pack/answer-format helpers and an integration contract are included |
 
 The clean handoff is authoritative as a starting template. The consolidated draft is a **historical comparison**, not an alternative deployment source.
