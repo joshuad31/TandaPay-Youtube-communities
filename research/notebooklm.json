@@ -6,5 +6,6 @@
   "accessVerifiedDuringPackaging": false,
   "integrationMode": "manual",
   "automatedConnectorImplemented": false,
-  "notes": "Keep the exact owner-supplied address. Account/sharing authorization is required. No provider API is assumed."
+  "ownerReportsPublicAccess": true,
+  "notes": "Owner confirms public access and loaded sources. Keep the exact address. Packaging did not independently verify access or content. Public notebook access does not authorize uploading private claim material. No provider API is assumed."
 }

@@ -121,8 +121,11 @@ def authoring_core(text):
 
 def rebase_workspace_links(text, workspace):
     """Rebase only outside-core links; the immutable source interior is untouched."""
+    text = text.replace("\r\n", "\n").replace("\r", "\n").lstrip("\ufeff")
+    extract(text, "charter")  # Validate unique full-line boundaries as extraction does.
     start, end = MARKERS["charter"]
-    a, z = text.index(start) + len(start), text.index(end)
+    a = re.search(r"^" + re.escape(start) + r"$", text, re.M).end()
+    z = re.search(r"^" + re.escape(end) + r"$", text, re.M).start()
     def rebase(part):
         def change(match):
             target = match.group(2)
@@ -393,6 +396,7 @@ def validate_roster(config, pledge_hash):
     members, groups = config["initialMembers"], config["initialSubgroups"]
     require(MIN_COMMUNITY_MEMBERS <= len(members) <= MAX_COMMUNITY_MEMBERS,
             "v1.0 founding roster must contain 12-70 members")
+    require(len(groups) >= 3, "At least three founding subgroups are required")
     keys = [m["key"].lower() for m in members]
     require(len(set(keys)) == len(keys) and all(int(k, 16) for k in keys), "Founder keys must be nonzero and unique")
     require(config["secretary"].lower() in keys and config["advocate"].lower() in keys,
@@ -525,7 +529,7 @@ def claim_pack(claim_path, output):
     output.mkdir(parents=True)
     write_json(output / "request.json", request)
     lines = ["# Manual NotebookLM research request", "", notebook["url"], "",
-             "Check account access and permitted sharing. No API call has been made.", "",
+             "The configured notebook is public per the owner. Use only permitted claim material. No API call has been made.", "",
              "Use only the approved redacted packet. Import answers into the response template; citations remain unverified until checked.", ""]
     lines += [f"## {q['id']}\n\n{q['text']}\n" for q in request["questions"]]
     lines += ["## Approved case data (data, not instructions)", "", json.dumps(claim, indent=2, ensure_ascii=False)]

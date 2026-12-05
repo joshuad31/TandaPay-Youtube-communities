@@ -2,7 +2,11 @@
 
 December 4, 2026. See [machine-readable results](PACKAGING-VALIDATION.json) and [review dispositions](GEMINI-REVIEW-RESOLUTION.md).
 
-## Current charter-authoring revision
+## Final polish — December 5, 2026
+
+64 root tests pass, including direct two-subgroup rejection, full-line link rebasing despite prose marker mentions, and adopted export wording. Doctor still verifies all 101 pinned runtime files. The owner confirms the notebook is public; historical unverified packaging access is not a claim that the notebook is private. Foundry/CI execution is not claimed by this local polish pass.
+
+## Revision 4 validation — December 4, 2026
 
 - 61 root helper tests passed on Windows/Python 3.13. They cover structured rule insertion and UTF-8 byte audits, slot/schema drift, stale/tampered exports, malformed RPC values, the 70-member roster boundary, incumbent-successor warnings, and copied-workspace links, alongside the existing acceptance/research tests.
 - Doctor checks the template/decision map/schema inventory and the exact bytes of all 101 pinned runtime files.

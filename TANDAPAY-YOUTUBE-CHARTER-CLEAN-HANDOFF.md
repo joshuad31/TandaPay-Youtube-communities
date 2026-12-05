@@ -1,6 +1,6 @@
 # TandaPay YouTube Creator Community Charter — Clean Community Handoff
 
-**Prepared:** December 4, 2026. **Version:** authoring revision 4 — structured community rule slots.
+**Prepared:** December 4, 2026. **Version:** authoring revision 4.1 — final wording and boundary polish.
 
 **Basis:** recovered charter research and the pinned protocol profile documented in [SOURCES.md](docs/SOURCES.md).
 
@@ -27,7 +27,7 @@ The deployment artifact must be exported only after the community’s decision f
 
 ### F.1 Identity and deployment profile
 
-| Immutable field | Value to select before adoption |
+| Immutable field | Adopted value |
 |---|---|
 | Community name | `{{COMMUNITY_NAME}}` |
 | Charter version | `{{CHARTER_VERSION}}` |
@@ -37,7 +37,7 @@ The deployment artifact must be exported only after the community’s decision f
 | Community IANA time zone | `{{COMMUNITY_TIMEZONE}}`; chosen by the community's deployer |
 | Initial Coverage Requirement (CR) | `{{INITIAL_CR_IN_TOKEN_BASE_UNITS}}` |
 | Applicable community-law/forum selection | Defined in Article 23.1 |
-| Adopted community choices | Complete every substantive choice field in the applicable clauses before adoption |
+| Adopted community choices | Stated in the applicable articles and schedules |
 | Separately adopted pledge SHA-256 | `{{ADOPTED_PLEDGE_SHA256}}` |
 | Publication profile | SHA-256 over the exact UTF-8/LF core bytes as specified in Article 21; deployer verifies the commitment convention |
 
@@ -69,7 +69,7 @@ The joining pledge is a separate artifact. Each joining receipt identifies this 
 
 ### F.4 Reading conventions
 
-- **MUST** states a proposed charter obligation; **SHOULD** states a strong norm whose departure should be explained; **MAY** permits a choice.
+- **MUST** states a charter obligation; **SHOULD** states a strong norm whose departure should be explained; **MAY** permits a choice.
 - **[CONTRACT]** describes behavior required by the selected protocol specification; it is not a claim that deployed code was tested.
 - **[APP]** describes a client warning or guard. A manually signed transaction may bypass an app norm where the contract allows it.
 - **[NORM]** describes community conduct and judgment, not an automatic on-chain penalty.
@@ -706,7 +706,7 @@ Corrections create a new identified version/addendum. Deleting access does not r
 
 Retention must distinguish raw private evidence, redacted community material, declined packets and public records; identify purpose, duration or review criterion, responsible person, lawful holds and deletion/access-removal process.
 
-Adopt justified retention criteria and response procedures. Follow any applicable shorter or different statutory deadline; no fixed example period is a universal legal requirement.
+The community must maintain justified retention criteria and response procedures. Follow any applicable shorter or different statutory deadline; no fixed example period is a universal legal requirement.
 
 Minimize third-party and minors' data. Preserve necessary context and authorized attribution rather than indiscriminately stripping all identifiers. Public wallets and hashes may themselves be personal data in context; do not promise the chain is anonymous or eraseable. Avoid placing evidence bodies, private identities or secrets on-chain.
 
@@ -726,7 +726,7 @@ The Advocate receives internal complaints; non-conflicted subgroup leaders have 
 
 {{DISCIPLINE_AND_DISPUTE_RULE}}
 
-Do not adopt a three/five/seven-leader quorum that becomes impossible after recusals without a fallback. Separate a request to revise an allegation or remedy misconduct from an impermissible internal appeal of a declined claim.
+The dispute procedure must provide a feasible quorum and a fallback when recusals or unavailable reviewers prevent that quorum. Separate a request to revise an allegation or remedy misconduct from an impermissible internal appeal of a declined claim.
 
 Community mediation does not create an on-chain vote, displace mandatory legal rights or give leaders the Advocate/secretary's signing key.
 
@@ -1084,7 +1084,7 @@ These are templates for factual records. They do not authorize changing the subs
 
 ## Schedule H. Source and operating register
 
-Default research corpus: [the community NotebookLM notebook](https://notebook.google.com/notebook/d09be407-90d6-4c5a-acfa-7efc57b44823). The owner reports the sources are loaded; account/sharing access still needs verification. The automated claim-registry connector is not implemented.
+Default research corpus: [the community NotebookLM notebook](https://notebook.google.com/notebook/d09be407-90d6-4c5a-acfa-7efc57b44823). The owner confirms this notebook is public and its sources are already loaded. Source contents and citations still require case-specific checking. The automated claim-registry connector is not implemented.
 
 | Record | What to retain |
 |---|---|

@@ -62,7 +62,7 @@
     {
       "check": "NotebookLM account/content access",
       "status": "NOT_VERIFIED",
-      "notes": "Owner supplied exact notebook address and reports sources already loaded"
+      "notes": "Owner supplied exact notebook address and reports sources already loaded; historical packaging observation. Owner subsequently confirmed public access; see finalPolish."
     },
     {
       "check": "GitHub remote publication or Actions execution",
@@ -111,5 +111,19 @@
         "status": "NOT_PERFORMED"
       }
     ]
+  },
+  "finalPolish": {
+    "date": "2026-12-05",
+    "notebookAccess": "Owner confirms public access and loaded sources; access/content not independently verified during packaging",
+    "rootTests": {
+      "status": "PASS",
+      "tests": 64
+    },
+    "runtimeIntegrity": {
+      "status": "PASS",
+      "files": 101
+    },
+    "scope": "Adopted wording, direct three-subgroup invariant, full-line rebasing; pinned runtime and pledge unchanged",
+    "nativeFoundryAndCI": "Not executed in this pass; no CI-success claim"
   }
 }

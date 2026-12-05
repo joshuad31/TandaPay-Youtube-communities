@@ -239,6 +239,36 @@ class CharterToolsTests(unittest.TestCase):
             if ":" not in target and not target.startswith("#"):
                 self.assertTrue((self.workspace / target.split("#")[0]).is_file(), target)
 
+
+    def test_rebase_ignores_prose_markers_and_preserves_core_links(self):
+        prefix = ("Mention " + c.MARKERS["charter"][0] + " and " +
+                  c.MARKERS["charter"][1] + " in prose.\n[Outside](docs/SOURCES.md)\n")
+        source = prefix + self.template.replace("# Charter core", "# Charter core\n\n[Inside](docs/SOURCES.md)", 1)
+        for encoded in (source, "\ufeff" + source.replace("\n", "\r\n")):
+            with self.subTest(crlf="\r" in encoded):
+                result = c.rebase_workspace_links(encoded, self.workspace)
+                self.assertEqual(c.extract(result, "charter"), c.extract(source, "charter"))
+                self.assertEqual(c.extract(result, "pledge"), c.extract(source, "pledge"))
+                self.assertNotIn("[Outside](docs/SOURCES.md)", result)
+
+    def test_roster_directly_rejects_two_valid_sized_groups(self):
+        self.release()
+        config = self.sized_deployment_config(12)
+        self.assertEqual(len(config["initialSubgroups"]), 2)
+        pledge = "e" * 64
+        for member in config["initialMembers"]:
+            member["joiningPledgeHash"] = "0x" + pledge
+        with self.assertRaisesRegex(c.Invalid, "three founding subgroups"):
+            c.validate_roster(config, pledge)
+
+    def test_render_has_adopted_wording_without_drafting_instructions(self):
+        core = c.render_memory(self.workspace)[0].decode("utf-8")
+        for phrase in ("Value to select before adoption", "Complete every substantive choice",
+                       "proposed charter obligation", "Adopt justified retention",
+                       "Do not adopt a three/five/seven-leader quorum"):
+            self.assertNotIn(phrase, core)
+        self.assertIn("| Immutable field | Adopted value |", core)
+
     def test_render_is_deterministic_and_not_approval(self):
         c.render(self.workspace)
         first = (self.workspace / "review/charter.md").read_bytes()
