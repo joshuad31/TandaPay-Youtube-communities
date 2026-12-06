@@ -62,3 +62,13 @@ This repository's **v1.0 community range is 12–70 members**, with at least thr
 The supplied verdict essay discusses simulation percentages, behavioral assumptions, formal analyses and larger community sizes. Those numerical results and linked analyses have not been independently verified for this introduction, and results involving larger populations do not establish a guarantee for the v1.0 profile. No simulation success rate, bribe-cost estimate or novelty claim is promoted here as measured real-world performance.
 
 The mechanics above are grounded in the bundled [Governing Principles](../runtime/docs/Updates/TandaPay-Governing-Principles.md), [pledge](../runtime/docs/PLEDGE.md) and [complete specification](../runtime/docs/TANDAPAY-COMPLETE-SPECIFICATION.md). The accompanying runtime snapshot, an intended profile and a verified deployed instance are distinct things.
+
+## Claim versions and the frozen record
+
+The original filing is version 1. Before whitelisting, the original filer may create separate, attributable amendments. The original and every intermediate version remain retained and viewable by people with the applicable evidence permissions; amendment does not make private material public.
+
+Whitelisting freezes the exact reviewed final version and its commitments. After whitelisting, the accepted claim content cannot be amended or silently replaced. Payment, finalization, defection and settlement may still change financial status. If a file at an existing URL changes, hash verification must fail; the community must not present the changed file as the accepted version.
+
+The 36-day incident-to-whitelisting maximum is a charter/app norm. The contract does not prove the real incident date or enforce that norm; people judge declared dates and evidence under the charter.
+
+This repository's bundled `runtime/` is a separate historical 256-member profile; the claim-fix working tree is not deployed there.

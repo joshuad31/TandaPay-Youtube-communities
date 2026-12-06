@@ -34,3 +34,6 @@ Unavailable connector, access denied, source not loaded, empty answer, rate limi
 - Real connector/auth tests are recorded before calling automation implemented.
 
 No provider-specific API, hosting service, database, account or secret is selected by this design.
+## Version and freeze requirements
+
+A future registry must model version 1 plus append-only pre-whitelist amendments, author/time/order, separate storage objects and commitment verification. Whitelisting freezes an explicit version/hash/filing-hash tuple and rejects stale-version races. Post-whitelist content mutation is unsupported; financial status remains mutable. No registry automation is claimed by this design.

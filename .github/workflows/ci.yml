@@ -14,8 +14,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
+      - uses: actions/checkout@v4
+        with:
+          repository: joshuad31/TandaPay-YouTube-Deploy
+          ref: 93fc108e5df1d1a973a13c661fdbdc69906ecb66
+          path: .trace-deploy
+          persist-credentials: false
       - run: python -m unittest discover -s tests -v
       - run: python tools/charter.py doctor
+      - run: python tools/check_sidecars.py --self-test
   runtime:
     runs-on: ubuntu-latest
     timeout-minutes: 30

@@ -45,7 +45,9 @@ This is **charter technology**: templates, guided community decisions, research 
 
 The public [NotebookLM corpus](https://notebook.google.com/notebook/d09be407-90d6-4c5a-acfa-7efc57b44823) supports source research about a particular grievance. It does not decide the claim. Manual question-pack and cited-brief helpers are included; the custom automated claim registry is still future work.
 
-**v1.0 community limit: 70 members.** A community still needs at least three valid subgroups of 4–7 members. Larger examples or capacities in legacy runtime material do not expand this release's supported community size.
+**v1.0 community limit: 70 member records and 17 subgroup records over the community lifetime.** Departures do not free a slot in the current Deploy-70 implementation. A community still needs at least three valid subgroups of 4–7 active members. Larger examples or capacities in legacy runtime material do not expand this release's supported community size; the bundled `runtime/` is a separate historical 256-member profile.
+
+**Claim versions.** The original filing is version 1. Before whitelisting, the original filer may create separate, attributable amendments; the original and every intermediate version remain retained and viewable under the community's existing privacy permissions. Whitelisting freezes the exact reviewed final version. After whitelisting, claim content cannot be amended, although payout and other financial processing continue. A changed file at an existing URL must fail hash verification and cannot replace accepted content.
 
 ## Give this repository to your agent
 

@@ -22,3 +22,4 @@ https://notebook.google.com/notebook/d09be407-90d6-4c5a-acfa-7efc57b44823
 Notebook access depends on account/sharing. A URL is not an API credential. No unsupported private API or scraping approach is assumed. A future agent may use an actually available authorized connector/browser workflow or a human operator; if none exists, use the manual path.
 
 See [manual workflow](MANUAL-WORKFLOW.md) and [future implementation contract](FUTURE-REGISTRY.md).
+The repository does not currently implement the Deploy claim-amendment contract/UI lifecycle. Manual version retention guidance is not an automated registry, on-chain revision path or proof of deployment.

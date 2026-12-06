@@ -23,3 +23,8 @@ December 4, 2026. See [machine-readable results](PACKAGING-VALIDATION.json) and 
 Native Foundry, actual local/testnet/mainnet transactions, funding, real-wallet/HTTPS journeys and NotebookLM account/content access remain unexecuted or unverified here. This revision makes no GitHub push or Actions-success claim. Initial publication status in the JSON is a historical packaging observation, not a statement that no remote exists today.
 
 For a fresh clone, run forge build before npm test because ABI parity reads the compiled artifact. Generated ABI/build/dependency files used in initial packaging remain excluded. These checks establish tooling and source-integrity evidence, not community adoption or production acceptance.
+
+
+## Protocol sidecar validation
+
+Run `python tools/check_sidecars.py` with root tests and doctor. It verifies required sidecars, the pinned Deploy commit, legacy-runtime wording and all `runtime/SNAPSHOT.json` file hashes. It does not certify charter adoption, contract conformance or deployment.
